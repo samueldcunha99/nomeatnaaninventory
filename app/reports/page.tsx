@@ -23,10 +23,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return <>
     <WorkspaceHeader actor={actor} title={t("Daily report")} />
     <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="dailyReports" role={actor.role} />
       <div className="page-heading"><h1>{t("Daily report")}</h1><div className="flex flex-wrap gap-2">
         <a className="btn btn--secondary" href={`/reports/export?${new URLSearchParams({ day, ...(recipeId ? { recipeId } : {}) })}`}>{t('Download CSV')}</a>
         <Link className="btn" href={{ pathname: '/production', query: { day } }}>{t("Record production")}</Link></div></div>
+      <PageTutorial topic="dailyReports" role={actor.role} />
       <p className="prose-note">{t("Purchases, batches made and material usage for a selected date. Asia/Kolkata.")}</p>
       {params.day && !istDayStart(params.day) ? <p className="msg msg--error" role="alert">{t("Choose a valid date. Showing today.")}</p> : null}
       {params.recipeId && !recipeId ? <p className="msg msg--error" role="alert">{t("That recipe is unavailable. Showing all recipes.")}</p> : null}

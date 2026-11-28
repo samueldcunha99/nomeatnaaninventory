@@ -16,11 +16,11 @@ export default async function NewRecipePage() {
       <WorkspaceHeader actor={actor} title={t("New recipe")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="recipeNew" role={actor.role} />
         <p>
           <Link href="/recipes">{t("← Recipes")}</Link>
         </p>
         <h1>{t("New recipe")}</h1>
+        <PageTutorial topic="recipeNew" role={actor.role} />
         <p className="prose-note">{t(" Build one batch using your saved ingredients and recipes. Add its usable yield and preparation time to calculate the cost. ")}</p>
 
         {sources.length === 0 ? (

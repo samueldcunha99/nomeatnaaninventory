@@ -35,15 +35,17 @@ export default async function IngredientsPage({
       <WorkspaceHeader actor={actor} title={t("Ingredients")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="ingredients" role={actor.role} />
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="page-heading">
           <h1>{t("Ingredients")}</h1>
           {canManage ? (
-            <div className="flex flex-wrap gap-2"><Link className="btn btn--secondary" href={{ pathname: '/stock/import' }}>{t('Import stock file')}</Link>
-              <Link className="btn btn--secondary" href={{ pathname: '/stock/opening' }}>{t('Opening stock / valuation')}</Link>
-              <Link className="btn" href="/ingredients/new">{t(" + New ingredient ")}</Link></div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link className="btn" href="/ingredients/new">{t(' + New ingredient ')}</Link>
+              <Link className="btn btn--secondary" href="/stock/import">{t('Import stock file')}</Link>
+              <Link className="btn-quiet" href="/stock/opening">{t('Opening stock / valuation')}</Link>
+            </div>
           ) : null}
         </div>
+        <PageTutorial topic="ingredients" role={actor.role} />
 
         <form method="get" className="toolbar">
           <div className="field grow max-w-xs">

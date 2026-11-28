@@ -5,6 +5,13 @@ import { stockImportMessages } from '../stock-import-messages.ts';
 export const messages = {
   ...stockImportMessages,
   ...tutorialMessages,
+  'Access restricted': ['पहुँच सीमित है', 'प्रवेश मर्यादित आहे'],
+  'Delivery lines shown: {count}': ['इस डिलीवरी की दिखाई गई पंक्तियाँ: {count}', 'या डिलिव्हरीच्या दाखवलेल्या नोंदी: {count}'],
+  'Ask an owner or manager to add the first ingredient.': ['पहली सामग्री जोड़ने के लिए मालिक या मैनेजर से कहें।', 'पहिला घटक जोडण्यासाठी मालक किंवा व्यवस्थापकाला सांगा.'],
+  'Newest orders': ['नवीनतम ऑर्डर', 'सर्वात अलीकडील ऑर्डर'],
+  'Order cancellation': ['ऑर्डर रद्द करना', 'ऑर्डर रद्द केली'],
+  'Production batch': ['उत्पादन बैच', 'उत्पादन बॅच'],
+  'Batch reversal': ['बैच की वापसी', 'बॅचची उलट नोंद'],
   'Balance due': ['बकाया राशि', 'देय शिल्लक'],
   'Hourly rate is too long.': ['प्रति घंटा दर बहुत लंबी है।', 'तासाचा दर खूप लांब आहे.'],
   'An hourly rate is too large to record exactly.': ['प्रति घंटा दर सटीक रूप से दर्ज करने के लिए बहुत बड़ी है।', 'तासाचा दर अचूकपणे नोंदवण्यासाठी खूप मोठा आहे.'],

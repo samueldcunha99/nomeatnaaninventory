@@ -56,6 +56,15 @@ before(async () => {
 
 after(closeDb);
 
+test('ingredient name searches treat percent, underscore and backslash as label text', async t => {
+  if (!reachable) return t.skip('no database');
+  const actual = await createIngredient(owner, input({ name: '70%_Dark\\Cocoa' }));
+  await createIngredient(owner, input({ name: '700 Dark Cocoa' }));
+  for (const search of ['70%', '_Dark', '\\Cocoa']) {
+    assert.deepEqual((await listIngredients(owner, { search })).map(row => row.id), [actual.id]);
+  }
+});
+
 const input = (over: Partial<IngredientInput> = {}): IngredientInput => ({
   name: `Ingredient ${crypto.randomUUID().slice(0, 8)}`,
   unitType: 'weight',

@@ -40,17 +40,16 @@ export default async function RecipesPage({
       <WorkspaceHeader actor={actor} title={t("Recipes")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="recipes" role={actor.role} />
         <div className="page-heading">
           <h1>{t("Recipes & costing")}</h1>
           {canManage ? (
             <span className="flex flex-wrap gap-2">
-              <Link className="btn btn--secondary" href="/settings/costing">{t(" Hourly rates ")}</Link>
               <Link className="btn" href="/recipes/new">{t(" + New recipe ")}</Link>
+              <Link className="btn-quiet" href="/settings/costing">{t(" Hourly rates ")}</Link>
             </span>
           ) : null}
         </div>
-        <p className="prose-note">{t(" Open a recipe to see its cost breakdown, portions and margins. Ingredient costs update when you record a delivery at a new price. ")}</p>
+        <PageTutorial topic="recipes" role={actor.role} />
 
         <form method="get" className="toolbar">
           <div className="field grow max-w-xs">

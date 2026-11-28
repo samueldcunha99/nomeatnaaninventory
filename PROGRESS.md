@@ -2633,3 +2633,36 @@ handoff. Keep Netlify + Supabase active, retain the verified migration preparati
 and do not provision paid resources or cut over until the user resumes the migration.
 No runtime configuration, cafe data or billing settings were changed for this deferral.
 README, AGENTS, deployment runbooks and the account handover now record this decision.
+
+## 2026-11-19 - Daily-use software audit
+
+Staff can page back through a busy day's orders, search a printed bill number
+including its leading `#`, and search names containing a literal `%` or `_`.
+Stock history distinguishes a cancelled sale from its reversal and links both
+entries to the bill. Ingredient forms handle exactly representable fractional
+pack thresholds. Invalid ingredient and recipe IDs display a 404.
+
+Owners and managers can open stock import directly from navigation. Restricted
+pages give staff a route back to their workspace and a guide in English, Hindi
+and Marathi. Restricted report downloads return HTTP 403.
+
+Verified the local production build against isolated PostgreSQL. All 401 automated
+tests, 59 compiled form workflow groups and five desktop/mobile browser scenarios
+passed. A simulated 102-order day exercised pagination. All 109 test bills
+reconciled, and rebuilding the ledger reproduced quantity and cost for all seven
+stocked ingredients. Type checking passed and the browser recorded no uncaught
+JavaScript errors. This audit did not deploy the changes or modify live cafe data.
+
+## 2026-11-20 - Simpler daily workspace
+
+The home page opens with shift actions, ingredient and delivery counts, and items
+to reorder. An empty cafe starts with adding or importing ingredients. Recent
+recipe costs retain their units and incomplete-cost labels. Inventory tools and
+settings expand in the sidebar, and each page keeps its translated tutorial in
+one keyboard-accessible disclosure. Narrow tables scroll within their own area.
+
+Verified locally against isolated PostgreSQL. The production build, type check,
+401 automated tests, 59 compiled form workflow groups and 33 rendered page and
+viewport checks passed. Browser checks covered all four roles and all three
+languages, empty setup, missing costs, navigation and guide access. Deployment
+to Netlify is pending.

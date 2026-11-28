@@ -7,6 +7,7 @@ import { and, count, eq, ilike, isNull, asc, sql as raw } from 'drizzle-orm';
 import { db } from './client.ts';
 import { ingredients, ingredientStock, auditLog, stockMovements, recipeLines, recipes } from './schema.ts';
 import { translating } from './errors.ts';
+import { containsText } from './search.ts';
 import { lockIngredients } from './stock.ts';
 import { assertPermission, type Actor } from '../lib/auth.ts';
 import type { UnitType } from '../lib/units.ts';
@@ -104,7 +105,7 @@ export async function listIngredients(
       eq(ingredients.tenantId, actor.tenantId),
       isNull(ingredients.deletedAt),
       activeOnly ? eq(ingredients.isActive, true) : undefined,
-      search ? ilike(ingredients.name, `%${search}%`) : undefined,
+      search ? ilike(ingredients.name, containsText(search)) : undefined,
     ), tx,
   );
   return rows.map(toRow);

@@ -2,6 +2,7 @@ import { PageTutorial } from '../../../ui/page-tutorial.tsx';
 import { WorkspaceHeader } from "../../../ui/workspace-header.tsx";
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { z } from 'zod';
 import { requirePermission } from '../../../../src/auth/server.ts';
 import { hasPermission } from '../../../../src/lib/auth.ts';
 import { getRecipeCostBreakdown, type Breakdown } from '../../../../src/db/recipes.ts';
@@ -188,6 +189,7 @@ export default async function CostBreakdownPage({
   const actor = await requirePermission('recipes.view');
   const t = await getTranslations();
   const { id } = await params;
+  if (!z.uuid().safeParse(id).success) notFound();
   const { wi, wp } = await searchParams;
 
   const base = await getRecipeCostBreakdown(actor, id);
@@ -230,11 +232,11 @@ export default async function CostBreakdownPage({
       <WorkspaceHeader actor={actor} title={t("Cost breakdown")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="recipeCost" role={actor.role} />
         <p>
           <Link href="/recipes">{t("← Recipes")}</Link>
         </p>
         <h1>{view.recipe.name}</h1>
+        <PageTutorial topic="recipeCost" role={actor.role} />
         <p className="prose-note">{t(" One batch yields ")}{t.quantity(view.recipe.yieldQtyMilliBase, view.recipe.yieldUnitType)}{t(". Ingredient costs use the weighted average of your recorded purchases. ")}</p>
 
         {canManage ? (

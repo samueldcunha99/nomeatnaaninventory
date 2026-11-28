@@ -2,6 +2,7 @@ import { PageTutorial } from '../../../ui/page-tutorial.tsx';
 import { WorkspaceHeader } from "../../../ui/workspace-header.tsx";
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { z } from 'zod';
 import { requirePermission } from '../../../../src/auth/server.ts';
 import { getRecipeForEdit, listMenuItems } from '../../../../src/db/recipes.ts';
 import { MenuItemForm } from '../../menu-item-form.tsx';
@@ -19,6 +20,7 @@ export default async function MenuItemsPage({ params }: { params: Promise<{ id: 
   const actor = await requirePermission('recipes.manage');
   const t = await getTranslations();
   const { id } = await params;
+  if (!z.uuid().safeParse(id).success) notFound();
 
   const [recipe, items] = await Promise.all([getRecipeForEdit(actor, id), listMenuItems(actor, id)]);
   if (!recipe) notFound();
@@ -28,11 +30,11 @@ export default async function MenuItemsPage({ params }: { params: Promise<{ id: 
       <WorkspaceHeader actor={actor} title={t("Menu items")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="recipeMenu" role={actor.role} />
         <p>
           <Link href={`/recipes/${recipe.id}/cost`}>← {recipe.name}</Link>
         </p>
         <h1>{t("Portions & selling prices")}</h1>
+        <PageTutorial topic="recipeMenu" role={actor.role} />
         <p className="prose-note">
           {recipe.name}{t(" yields ")}{t.quantity(recipe.yieldQtyMilliBase, recipe.yieldUnitType)}{t(" per batch. Set how much goes into one serving and what the customer pays. You can add different sizes or packs. ")}</p>
 

@@ -163,7 +163,7 @@
   /* ---- Controls ----------------------------------------------------------- */
 
   .field {
-    @apply block mb-4;
+    @apply block mb-4 min-w-0 max-w-full;
   }
 
   .label {
@@ -328,7 +328,7 @@
   .table-wrap {
     /* The escape hatch for genuinely wide tables. Columns that matter are kept out of it
        by folding secondary ones at narrow widths — see .col-secondary. */
-    @apply w-full overflow-x-auto;
+    @apply relative w-full overflow-x-auto;
   }
 
   .table {
@@ -691,43 +691,48 @@
 
 /* The shared workspace keeps costing within reach on every internal screen. */
 @layer components {
-  .page-tutorial { margin-bottom: 28px; padding: 18px 20px 8px; min-width: 0; border: 1px solid var(--color-mist); border-radius: 12px; background: var(--color-surface); color: var(--color-ink); overflow-wrap: anywhere; }
-  .page-tutorial__title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 600; color: var(--color-navy); }
-  .page-tutorial__title svg { flex-shrink: 0; }
-  .page-tutorial__description { margin: 0 0 8px; color: var(--color-ink-muted); font-size: 14px; line-height: 1.65; }
-  .page-tutorial summary { min-height: 44px; padding: 11px 0; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--color-navy); }
-  .page-tutorial summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
-  .page-tutorial__steps { list-style: decimal; margin: 4px 0 16px; padding-left: 24px; font-size: 14px; line-height: 1.7; }
-  .page-tutorial__steps li { padding-left: 5px; margin-bottom: 10px; }
+  .page-tutorial { margin: 0 0 16px; min-width: 0; color: var(--color-ink); overflow-wrap: anywhere; }
+  .page-tutorial summary, .workspace-navgroup > summary {
+    display: flex; align-items: center; gap: 8px; min-height: var(--spacing-tap); width: fit-content;
+    cursor: pointer; list-style: none; color: var(--color-ink-muted); font-size: 13px; font-weight: 600;
+  }
+  .page-tutorial summary::-webkit-details-marker, .workspace-navgroup > summary::-webkit-details-marker { display: none; }
+  .page-tutorial summary::after, .workspace-navgroup > summary::after {
+    content: ''; width: 7px; height: 7px; flex: none; margin: -3px 3px 0 2px;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+  }
+  .page-tutorial details[open] > summary::after, .workspace-navgroup[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+  .page-tutorial summary:hover { color: var(--color-navy); text-decoration: underline; }
+  .page-tutorial__body { max-width: 72ch; margin: 2px 0 16px; padding: 14px 20px; border-left: 3px solid var(--color-mist); background: var(--color-surface); font-size: 14px; line-height: 1.65; }
+  .page-tutorial__steps { list-style: decimal; margin: 12px 0; padding-left: 24px; }
+  .page-tutorial__steps li + li { margin-top: 6px; }
   .page-tutorial__steps li::marker { color: var(--color-navy); font-weight: 600; }
-  .page-tutorial__result { border-top: 1px solid var(--color-line); padding-top: 14px; margin: 0 0 12px; font-size: 14px; line-height: 1.7; }
-  .page-tutorial__result strong { display: block; margin-bottom: 4px; }
-  .auth__card .page-tutorial { margin: 24px 0 0; padding: 14px 16px 4px; background: transparent; }
-  @media (max-width: 480px) { .page-tutorial { padding: 14px 16px 4px; } }
+  .page-tutorial__result { border-top: 1px solid var(--color-line); padding-top: 10px; }
+  .page-tutorial__result strong { display: block; }
+  .auth__card .page-tutorial { margin: 16px 0 0; }
   body:has(.workspace-header) { background: var(--color-workspace); }
   .skip-link { position: fixed; top: -6rem; left: 1rem; z-index: 100; padding: 1rem; background: var(--color-surface); }
   .skip-link:focus { top: 1rem; }
   .workspace-sidebar { position: fixed; inset: 0 auto 0 0; width: 232px; z-index: 30; display: flex; flex-direction: column; background: var(--color-surface); border-right: 1px solid var(--color-line); padding: 28px 16px; overflow-y: auto; }
-  .workspace-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 28px; font-weight: 700; text-decoration: none; font-size: 15px; }
+  .workspace-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 22px; font-weight: 700; text-decoration: none; font-size: 15px; }
   .workspace-brand small { display: block; margin-top: 3px; font-weight: 400; font-size: 12px; color: var(--color-ink-muted); }
   .brand-monogram { display: grid; place-content: center; width: 42px; height: 46px; border-radius: 14px 14px 4px 4px; background: var(--color-navy); color: var(--color-on-navy); font-size: 18px; line-height: 14px; letter-spacing: -1px; flex-shrink: 0; }
   .brand-monogram span { text-align: center; }
-  .workspace-navgroup { margin: 12px 0 24px; }
-  .workspace-navlabel { display: block; padding: 0 12px; margin-bottom: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .13em; color: var(--color-ink-muted); }
+  .workspace-primary { padding-bottom: 14px; }
+  .workspace-navgroup { border-top: 1px solid var(--color-line); }
+  .workspace-navgroup > summary { justify-content: space-between; width: 100%; padding: 8px 12px; color: var(--color-navy); }
+  .workspace-navgroup[open] > div { padding-bottom: 8px; }
+  .workspace-navlink svg { flex-shrink: 0; }
   .workspace-navlink { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; margin: 3px 0; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--color-ink-muted); }
   .workspace-navlink:hover { background: var(--color-workspace); color: var(--color-navy); }
   .workspace-navlink[aria-current='page'] { background: var(--color-selected); color: var(--color-navy); font-weight: 600; box-shadow: inset 3px 0 var(--color-navy); }
   .workspace-navpending { flex: 0 0 14px; height: 14px; margin-left: auto; border: 2px solid var(--color-mist); border-top-color: var(--color-navy); border-radius: 50%; animation: navigation-spin 0.7s linear infinite; }
-  .workspace-note { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--color-line); }
-  .workspace-note p { font-size: 13px; line-height: 1.8; padding: 0 12px; color: var(--color-ink-muted); }
-  .workspace-header { margin-left: 232px; min-height: 82px; padding: 16px 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
-  .workspace-context { display: block; color: var(--color-ink-muted); font-size: 11px; margin-bottom: 3px; }
+  .workspace-header { margin-left: 232px; min-height: 64px; padding: 10px 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
   .workspace-current { font-size: 14px; font-weight: 600; }
   .workspace-account { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
   .language-switcher { display: flex; align-items: center; gap: 8px; margin: 0; }
   .language-switcher .select { min-height: var(--spacing-tap); width: 136px; margin: 0; font-family: var(--font-sans); }
   .auth__card > .language-switcher { justify-content: flex-end; margin-bottom: 16px; }
-  .workspace-avatar { display: grid; place-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-navy); background: var(--color-selected); font-weight: 600; }
   .workspace-identity { font-size: 12px; font-weight: 600; }
   .workspace-identity small { display: block; color: var(--color-ink-muted); font-weight: 400; text-transform: capitalize; }
   .workspace-menu { display: none; }
@@ -738,21 +743,46 @@
   .page > p:first-child a { text-decoration: none; }
   .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
   .page-heading .prose-note { margin: 0; }
+  .page-heading:has(+ .page-tutorial) { margin-bottom: 0; }
   .eyebrow { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; color: var(--color-ink-muted); }
-  .costing-hero { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding: 30px 32px; margin: 0 0 28px; border: 1px solid var(--color-line); border-radius: 14px; background: var(--color-surface); border-left: 5px solid var(--color-navy); }
-  .costing-hero h1 { max-width: 20ch; }
-  .costing-hero p { max-width: 52ch; font-size: 14px; color: var(--color-ink-muted); line-height: 1.8; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 30px 0 14px; }
-  .section-heading h2 { font-size: 18px; letter-spacing: -.02em; }
-  .section-heading a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .overview-heading, .overview-list-heading, .overview-actions, .overview-list li, .overview-recipe {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .overview-heading { flex-wrap: wrap; margin-bottom: 24px; }
+  .overview-heading h1 { margin: 0 0 4px; }
+  .overview-heading p, .setup-panel p { color: var(--color-ink-muted); font-size: 14px; }
+  .overview-actions { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .overview-totals {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0 0 20px;
+    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px;
+  }
+  .overview-totals li + li { border-inline-start: 1px solid var(--color-line); }
+  .overview-totals a { display: grid; align-content: start; gap: 6px; height: 100%; padding: 20px 24px; text-decoration: none; border-radius: 12px; }
+  .overview-totals a:hover, .overview-recipe:hover { background: var(--color-workspace); }
+  .overview-totals span { font-size: 14px; font-weight: 600; }
+  .overview-totals strong { font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .overview small { display: block; color: var(--color-ink-muted); font-size: 12px; font-weight: 400; line-height: 1.55; }
+  .overview-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: start; gap: 16px; }
+  .overview-panel { min-width: 0; padding: 18px 22px; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px; overflow-wrap: anywhere; }
+  .overview-panel h2 { font-size: 18px; }
+  .setup-panel { margin-bottom: 16px; padding-block: 24px; }
+  .setup-panel h2 { margin-bottom: 14px; }
+  .overview-list-heading { min-height: var(--spacing-tap); }
+  .overview-list-heading a { display: inline-flex; align-items: center; min-height: var(--spacing-tap); font-size: 13px; text-decoration: underline; }
+  .overview-list { list-style: none; padding: 0; margin: 0; }
+  .overview-list li { min-height: 52px; border-top: 1px solid var(--color-line); font-size: 14px; }
+  .overview-list li > span, .overview-list li > a { padding-block: 8px; }
+  .overview-list b { font-weight: 600; }
+  .overview-list li > span:last-child, .overview-recipe > span:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+  .overview-recipe { width: 100%; min-height: var(--spacing-tap); text-decoration: none; }
+  .overview-recipe:hover b { text-decoration: underline; }
+  .overview-missing summary { cursor: pointer; padding-block: 12px; min-height: var(--spacing-tap); font-size: 14px; font-weight: 600; color: var(--color-warn); }
+  .overview-search { margin-top: 24px; max-width: 34rem; }
+  .overview-search label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .overview-search > div { display: flex; gap: 8px; }
+  .overview-search .input { min-width: 0; }
+  .overview > .page-tutorial { margin-top: 18px; }
   .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-bottom: 28px; }
-  .recipe-card { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-surface); text-decoration: none; }
-  .recipe-card:hover { border-color: var(--color-navy); background: var(--color-selected); }
-  .recipe-card h3 { font-size: 16px; }
-  .recipe-card p { font-size: 12px; color: var(--color-ink-muted); }
-  .recipe-card__footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--color-line); font-size: 13px; font-weight: 600; }
-  .recipe-card__footer small { font-weight: 400; }
   .statgrid { gap: 14px; margin-top: 20px; }
   .stat { border: 1px solid var(--color-line); border-radius: 12px; padding: 22px; }
   .stat__label { font-size: 10px; letter-spacing: .1em; }
@@ -765,7 +795,7 @@
   .input, .select { border-width: 1px; border-color: var(--color-mist); border-radius: 8px; font-size: 14px; }
   .label { font-size: 13px; margin-bottom: 8px; }
   .table-wrap { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px; }
-  .table thead th { background: var(--color-workspace); font-size: 10px; letter-spacing: .1em; border-bottom-width: 1px; padding: 15px 16px; }
+  .table thead th { background: var(--color-workspace); font-size: 12px; letter-spacing: normal; text-transform: none; border-bottom-width: 1px; padding: 12px 16px; }
   .table tbody th, .table td { padding: 12px 16px; border-color: var(--color-line); font-size: 13px; }
   .table tbody tr:nth-child(even) { background: transparent; }
   .table tbody tr:hover { background: var(--color-workspace); }
@@ -782,7 +812,7 @@
   .editor-step-label { display: none; }
   .alertrow { background: var(--color-surface); }
   .navcard, .navchip { border-width: 1px; border-radius: 10px; }
-  .section-title { font-size: 12px; }
+  .section-title { font-size: 16px; letter-spacing: normal; text-transform: none; color: var(--color-navy); }
   .empty-panel { text-align: center; padding: 40px 24px; background: var(--color-surface); border: 1px dashed var(--color-mist); border-radius: 12px; }
   .empty-panel h2 { margin-bottom: 10px; }
   .empty-panel p { margin-bottom: 20px; color: var(--color-ink-muted); font-size: 14px; }
@@ -793,21 +823,18 @@
     .workspace-header ~ .page { margin-left: 210px; padding: 26px 24px 48px; }
   }
   @media (max-width: 767px) {
-    .workspace-menu { display: flex; align-items: center; gap: 8px; position: absolute; top: 18px; left: 16px; z-index: 50; min-height: 44px; padding: 8px 12px; color: var(--color-navy); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 8px; font-size: 13px; }
-    .workspace-sidebar { display: none; position: absolute; top: 82px; bottom: auto; width: 100%; border-bottom: 1px solid var(--color-mist); padding: 20px; }
+    .workspace-header { margin-left: 0; min-height: 64px; padding: 8px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+    .workspace-menu { display: inline-flex; align-items: center; gap: 6px; min-height: var(--spacing-tap); padding: 6px 8px; color: var(--color-navy); border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .workspace-sidebar { display: none; position: static; grid-column: 1 / -1; order: 3; width: auto; max-height: min(62dvh, 30rem); border: 0; border-top: 1px solid var(--color-line); padding: 6px 4px 4px; }
     .workspace-sidebar.is-open { display: flex; }
-    .workspace-brand, .workspace-note { display: none; }
-    .workspace-sidebar nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .workspace-navgroup { margin: 0; }
-    .workspace-header { margin-left: 0; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .workspace-header > div:first-child { min-height: 44px; padding-left: 122px; display: flex; align-items: center; }
-    .workspace-account { justify-content: space-between; min-width: 0; }
-    .workspace-context, .workspace-identity, .workspace-avatar { display: none; }
-    .workspace-current { font-size: 12px; }
+    .workspace-brand, .workspace-identity, .workspace-current { display: none; }
+    .workspace-account { justify-content: flex-end; gap: 4px; }
+    .workspace-account .select { width: auto; min-width: 6rem; }
     .workspace-header ~ .page { margin: 0; padding: 24px 16px 40px; }
-    .costing-hero { padding: 24px; }
-    .hero-actions { width: 100%; }
-    .hero-actions .btn { flex: 1; }
+    .overview-heading { align-items: flex-start; margin-bottom: 18px; gap: 14px; }
+    .overview-panel { padding: 14px 16px; }
+    .overview-totals a { padding: 16px 12px; }
+    .overview-totals strong { font-size: 26px; }
     .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stat { padding: 16px; }
     .stat__value { font-size: 24px; }
@@ -823,6 +850,16 @@
     .save-bar .btn { width: 100%; }
     .toolbar { padding: 16px; }
   }
+}
+
+@media (max-width: 540px) {
+  .overview-actions { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-actions .btn { padding-inline: 8px; text-align: center; }
+  .overview-actions > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .overview-totals { grid-template-columns: 1fr; }
+  .overview-totals li + li { border-inline-start: 0; border-top: 1px solid var(--color-line); }
+  .overview-totals a { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 10px 16px; }
+  .overview-totals strong { grid-column: 2; grid-row: 1 / 3; }
 }
 
 @keyframes navigation-spin { to { transform: rotate(360deg); } }
@@ -908,31 +945,6 @@
     background: var(--color-navy);
     color: var(--color-on-navy);
     flex-shrink: 0;
-  }
-
-  /* Nav group labels get the star as punctuation, the way the book flanks ESTD. 2021. */
-  .workspace-navlabel {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .workspace-navlabel::before {
-    content: '';
-    width: 5px;
-    height: 5px;
-    flex-shrink: 0;
-    background: var(--color-sky);
-    /* A tiny four-point star, cheap enough to draw in CSS rather than ship an SVG. */
-    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-  }
-
-  .workspace-note {
-    border-top: 1px dashed var(--color-mist);
-  }
-
-  .workspace-note .workspace-navlabel {
-    color: var(--color-navy);
   }
 
   /* ---- Login: the one screen with room for the full treatment -------------- */

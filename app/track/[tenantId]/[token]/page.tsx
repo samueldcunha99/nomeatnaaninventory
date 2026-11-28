@@ -17,9 +17,9 @@ export default async function TrackingPage({ params }: { params: Promise<{ tenan
   if (!order) notFound();
   const t = await getTranslations();
   return <main className="page page--narrow" id="main-content">
-      <PageTutorial topic="tracking" />
     <div className="page-heading"><p className="eyebrow">{order.cafeName}</p><LanguageSwitcher /></div>
     <h1>{t('Track your order')}</h1>
+    <PageTutorial topic="tracking" />
     <p>{t('Order #{number}', { number: order.orderNumber })}</p>
     <p className="msg msg--info" role="status"><strong>{t(orderLabel(order.status))}</strong></p>
     <p className="prose-note">{t('Your order status updates here as the cafe prepares it. Keep this private link to check again.')}</p>

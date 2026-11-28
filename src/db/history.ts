@@ -204,7 +204,7 @@ export function orderGroupLines(rows: MovementRow[]): MovementRow[] {
       continue;
     }
     let j = i;
-    while (j < rows.length && rows[j].referenceId === ref) {
+    while (j < rows.length && rows[j].referenceId === ref && rows[j].referenceType === rows[i].referenceType) {
       j++;
     }
     const group = rows.slice(i, j).sort((a, b) => a.seq - b.seq);

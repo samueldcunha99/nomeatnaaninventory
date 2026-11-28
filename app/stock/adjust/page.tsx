@@ -16,8 +16,8 @@ export default async function AdjustPage() {
       <WorkspaceHeader actor={actor} title={t("Adjustment / wastage")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="adjustment" role={actor.role} />
       <h1>{t("Adjustment or wastage")}</h1>
+      <PageTutorial topic="adjustment" role={actor.role} />
       <p className="prose-note">{t(" Corrections are new movements — nothing is edited or deleted. The running stock follows from the ledger. ")}</p>
       <AdjustForm
         ingredients={ingredients.map((i) => ({ id: i.id, name: i.name, purchaseUnit: i.purchaseUnit, purchaseUnitInBase: i.purchaseUnitInBase, unitType: i.unitType }))}

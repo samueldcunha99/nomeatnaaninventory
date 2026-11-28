@@ -61,7 +61,7 @@ export function ProductionForm({ recipes, ingredients, day, today, requestId, in
               value={batches} onChange={e => setBatches(e.target.value)} required />
             <p className="prose-note">{t("Use 0.5 for half a batch or 2 for two batches.")}</p></div>
           <div className="field"><label className="label" htmlFor="actualYield">{t("Measured output")}</label>
-            <div className="flex gap-2"><input className="input w-36" id="actualYield" name="actualYield" inputMode="decimal"
+            <div className="flex gap-2"><input className="input w-36 min-w-0" id="actualYield" name="actualYield" inputMode="decimal"
               value={actual} onChange={e => { setActual(e.target.value); setUnitError(null); }} maxLength={24} required />
               <select className="select w-40" name="actualUnit" aria-label={t("Measured output unit")} value={unit} disabled={!selected}
                 onChange={e => {

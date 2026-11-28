@@ -12,6 +12,9 @@ import {
   milliBaseToPurchaseUnits,
 } from '../../../src/lib/units.ts';
 import { getTranslations } from '../../i18n/server.ts';
+import { z } from 'zod';
+import { notFound } from 'next/navigation';
+import { hasPermission } from '../../../src/lib/auth.ts';
 
 const TYPE_LABEL: Record<string, string> = {
   purchase: 'Receipt',
@@ -41,6 +44,7 @@ export default async function HistoryPage({
   const t = await getTranslations();
   const IST = new Intl.DateTimeFormat(t.intlLocale, timeOptions);
   const params = await searchParams;
+  if (params.ingredientId && !z.uuid().safeParse(params.ingredientId).success) notFound();
 
   const [ingredients, result] = await Promise.all([
     listIngredients(actor, { activeOnly: false }),
@@ -67,15 +71,16 @@ export default async function HistoryPage({
 
   // Alternating shading per reference_id, so the lines of one receipt read as one event.
   const groupShade = new Map<string, boolean>();
-  const groupSize = new Map<string, number>();
+  const receiptLines = new Map<string, number>();
   let toggle = false;
   for (const row of result.rows) {
     if (!row.referenceId) continue;
-    if (!groupShade.has(row.referenceId)) {
-      groupShade.set(row.referenceId, toggle);
+    const key = row.referenceType + ':' + row.referenceId;
+    if (row.referenceType === 'receipt') receiptLines.set(row.referenceId, (receiptLines.get(row.referenceId) ?? 0) + 1);
+    if (!groupShade.has(key)) {
+      groupShade.set(key, toggle);
       toggle = !toggle;
     }
-    groupSize.set(row.referenceId, (groupSize.get(row.referenceId) ?? 0) + 1);
   }
 
   return (
@@ -83,8 +88,8 @@ export default async function HistoryPage({
       <WorkspaceHeader actor={actor} title={t("Movement history")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="history" role={actor.role} />
         <h1>{t("Movement history")}</h1>
+        <PageTutorial topic="history" role={actor.role} />
         <p className="prose-note">{t(" Read-only. Corrections are new movements — nothing here is ever edited or deleted. Times shown in Asia/Kolkata. ")}</p>
 
         <form method="get" className="toolbar">
@@ -140,9 +145,8 @@ export default async function HistoryPage({
               </thead>
               <tbody>
                 {result.rows.map((r) => {
-                  const shaded = r.referenceId ? groupShade.get(r.referenceId) : false;
-                  const lines = r.referenceId ? (groupSize.get(r.referenceId) ?? 0) : 0;
-                  const grouped = lines > 1;
+                  const shaded = r.referenceId && groupShade.get(r.referenceType + ':' + r.referenceId);
+                  const orderEvent = r.referenceType === 'order' || r.referenceType === 'order_cancellation';
                   const out = r.quantityMilliBase < 0;
                   return (
                     <tr key={r.id} className={shaded ? 'bg-sky/20' : undefined}>
@@ -152,9 +156,14 @@ export default async function HistoryPage({
 
                       <td className="whitespace-nowrap">
                         {t(r.referenceType === 'opening_stock' ? 'Opening stock / valuation' : TYPE_LABEL[r.movementType] ?? r.movementType)}
-                        {grouped ? (
-                          <span className="block text-xs muted" title={t("One receipt of {0} lines", { "0": lines })}>
-                            {lines}{t("-line receipt ")}</span>
+                        {r.referenceType === 'receipt' && r.referenceId && (receiptLines.get(r.referenceId) ?? 0) > 1 ? (
+                          <span className="block text-xs muted">{t('Delivery lines shown: {count}', { count: receiptLines.get(r.referenceId)! })}</span>
+                        ) : null}
+                        {orderEvent && r.referenceId && hasPermission(actor.role, 'orders.view') ? (
+                          <Link className="block text-xs" href={`/orders/${r.referenceId}`}>{t(r.referenceType === 'order' ? 'Order' : 'Order cancellation')}</Link>
+                        ) : null}
+                        {r.referenceType === 'production' || r.referenceType === 'production_reversal' ? (
+                          <span className="block text-xs muted">{t(r.referenceType === 'production' ? 'Production batch' : 'Batch reversal')}</span>
                         ) : null}
                       </td>
 

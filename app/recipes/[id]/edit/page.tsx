@@ -2,6 +2,7 @@ import { PageTutorial } from '../../../ui/page-tutorial.tsx';
 import { WorkspaceHeader } from "../../../ui/workspace-header.tsx";
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { z } from 'zod';
 import { requirePermission } from '../../../../src/auth/server.ts';
 import { getRecipeForEdit, listLineSources } from '../../../../src/db/recipes.ts';
 import { RecipeForm } from '../../recipe-form.tsx';
@@ -12,6 +13,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ id:
   const actor = await requirePermission('recipes.manage');
   const t = await getTranslations();
   const { id } = await params;
+  if (!z.uuid().safeParse(id).success) notFound();
 
   const [recipe, sources] = await Promise.all([
     getRecipeForEdit(actor, id),
@@ -24,11 +26,11 @@ export default async function EditRecipePage({ params }: { params: Promise<{ id:
       <WorkspaceHeader actor={actor} title={t("Edit recipe")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="recipeEdit" role={actor.role} />
         <p>
           <Link href={`/recipes/${recipe.id}/cost`}>← {recipe.name}</Link>
         </p>
         <h1>{t("Edit ")}{recipe.name}</h1>
+        <PageTutorial topic="recipeEdit" role={actor.role} />
         <p className="prose-note">{t(" Update the ingredients, usable batch yield and preparation time. Save to review the revised cost breakdown. ")}</p>
 
         <RecipeForm

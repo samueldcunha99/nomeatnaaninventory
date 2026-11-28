@@ -41,6 +41,13 @@ test('two adjacent receipts are ordered independently, not merged', () => {
   );
 });
 
+test('a cancellation appears above the original order even when both use the same reference id', () => {
+  const rows = [4, 3, 2, 1].map(seq => ({
+    ...row(seq, 'same-order'), referenceType: seq > 2 ? 'order_cancellation' : 'order',
+  }));
+  assert.deepEqual(orderGroupLines(rows).map(r => r.seq), [3, 4, 1, 2]);
+});
+
 test('reordering never adds, drops or duplicates a row', () => {
   const fetched = [row(9, 'A'), row(8, 'A'), row(7, null), row(6, 'B'), row(5, 'B'), row(4, 'B')];
   const out = orderGroupLines(fetched);

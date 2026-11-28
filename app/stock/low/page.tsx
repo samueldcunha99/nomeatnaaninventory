@@ -24,13 +24,13 @@ export default async function LowStockPage() {
       <WorkspaceHeader actor={actor} title={t("Low stock")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="lowStock" role={actor.role} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1>{t("Low stock")}</h1>
           {canRecord ? (
             <Link className="btn" href="/stock/receipt">{t(" Record a receipt ")}</Link>
           ) : null}
         </div>
+        <PageTutorial topic="lowStock" role={actor.role} />
 
         <p className="prose-note">{t(" At or below the reorder threshold, worst first. Severity is the shortfall as a share of the threshold — being 2 kg short of 3 kg is more urgent than 2 kg short of 50 kg. ")}</p>
 

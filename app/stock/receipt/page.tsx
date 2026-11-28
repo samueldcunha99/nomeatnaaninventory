@@ -21,8 +21,8 @@ export default async function ReceiptPage() {
       <WorkspaceHeader actor={actor} title={t("Stock receipt")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="receipt" role={actor.role} />
       <h1>{t("Stock receipt")}</h1>
+      <PageTutorial topic="receipt" role={actor.role} />
       {hasPermission(actor.role, 'ingredients.manage') ? <p><Link className="btn btn--secondary" href={{ pathname: '/stock/import', query: { mode: 'receipt' } }}>{t('Import stock file')}</Link></p> : null}
       <p className="prose-note">{t(" Enter quantities in the unit you buy in, and what was actually paid for that line. The unit cost is worked out for you — check it against the delivery note before saving. ")}</p>
       <ReceiptForm

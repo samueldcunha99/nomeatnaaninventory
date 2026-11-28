@@ -10,7 +10,7 @@ import 'server-only';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getSessionUser, destroySession, login as dbLogin, type SessionUser } from '../db/auth.ts';
-import { SESSION_COOKIE, assertPermission, type Permission } from '../lib/auth.ts';
+import { SESSION_COOKIE, hasPermission, type Permission } from '../lib/auth.ts';
 
 export async function currentUser(): Promise<SessionUser | null> {
   const jar = await cookies();
@@ -25,7 +25,7 @@ export async function requireSession(): Promise<SessionUser> {
 
 export async function requirePermission(permission: Permission): Promise<SessionUser> {
   const user = await requireSession();
-  assertPermission(user.role, permission); // throws AuthzError, not a redirect
+  if (!hasPermission(user.role, permission)) redirect('/access-denied');
   return user;
 }
 

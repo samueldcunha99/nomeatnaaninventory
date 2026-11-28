@@ -2,6 +2,7 @@ import { PageTutorial } from '../../ui/page-tutorial.tsx';
 import { WorkspaceHeader } from "../../ui/workspace-header.tsx";
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { z } from 'zod';
 import { requirePermission } from '../../../src/auth/server.ts';
 import { getIngredient } from '../../../src/db/ingredients.ts';
 import { updateIngredientAction } from '../actions.ts';
@@ -21,6 +22,7 @@ export default async function EditIngredientPage({ params }: { params: Promise<{
   const actor = await requirePermission('ingredients.manage');
   const t = await getTranslations();
   const { id } = await params;
+  if (!z.uuid().safeParse(id).success) notFound();
   const ingredient = await getIngredient(actor, id);
   if (!ingredient) notFound();
 
@@ -32,7 +34,6 @@ export default async function EditIngredientPage({ params }: { params: Promise<{
       <WorkspaceHeader actor={actor} title={t("Ingredient")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="ingredientEdit" role={actor.role} />
         <p>
           <Link href="/ingredients">{t("← Ingredients")}</Link>
         </p>
@@ -42,6 +43,7 @@ export default async function EditIngredientPage({ params }: { params: Promise<{
           <StatusBadge kind={oversold ? 'oversold' : low ? 'low' : null} />
           {!ingredient.isActive ? <span className="badge badge--muted">{t("Inactive")}</span> : null}
         </div>
+        <PageTutorial topic="ingredientEdit" role={actor.role} />
 
         {/*
          * Current position, read-only. Stock and cost move only through the ledger, and

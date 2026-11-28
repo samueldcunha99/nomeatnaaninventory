@@ -25,8 +25,8 @@ export default async function ProductionPage({ searchParams }: { searchParams: P
   return <>
     <WorkspaceHeader actor={actor} title={t("Daily production")} />
     <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="production" role={actor.role} />
       <div className="page-heading"><h1>{t("Daily production")}</h1><Link className="btn btn--secondary" href={{ pathname: '/reports', query: { day } }}>{t("View daily report")}</Link></div>
+      <PageTutorial topic="production" role={actor.role} />
       <p className="prose-note">{t("Record batches made, their measured yield and the materials used. Dates follow Asia/Kolkata.")}</p>
       {params.day && !istDayStart(params.day) ? <p className="msg msg--error" role="alert">{t("Choose a valid date. Showing today.")}</p> : null}
       {runs.some(r => r.id === params.recorded) ? <p className="msg" role="status"><strong>{t("Production recorded.")}</strong>{t(" Material usage and the daily report have been updated.")}</p> : null}

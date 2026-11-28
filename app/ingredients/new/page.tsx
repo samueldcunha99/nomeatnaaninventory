@@ -14,11 +14,11 @@ export default async function NewIngredientPage() {
       <WorkspaceHeader actor={actor} title={t("New ingredient")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="ingredientNew" role={actor.role} />
         <p>
           <Link href="/ingredients">{t("← Ingredients")}</Link>
         </p>
         <h1>{t("New ingredient")}</h1>
+        <PageTutorial topic="ingredientNew" role={actor.role} />
         <p className="prose-note">{t(" Stock and cost are not set here — they only ever move through the stock ledger. ")}</p>
         <IngredientForm action={createIngredientAction} submitLabel={t("Create")} />
       </main>

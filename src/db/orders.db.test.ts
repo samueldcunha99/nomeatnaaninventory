@@ -20,6 +20,18 @@ let reachable = false;
 before(async () => { reachable = await dbReachable('order database regressions'); });
 after(closeDb);
 
+test('cashiers can page back and find a printed order number or a literal customer name', async t => {
+  if (!reachable) return t.skip('no database');
+  const f = await cafe();
+  const first = await createOrder(f.counter, { ...input(f.menuId), customerName: '100% Cafe' });
+  const second = await createOrder(f.counter, { ...input(f.menuId), customerName: '1000 Cafe' });
+  const third = await createOrder(f.counter, input(f.menuId));
+  const older = await listOrders(f.counter, { beforeOrderNumber: third.orderNumber, limit: 1 });
+  assert.deepEqual(older.map(row => row.id), [second.orderId]);
+  assert.deepEqual((await listOrders(f.counter, { q: '#' + first.orderNumber })).map(row => row.id), [first.orderId]);
+  assert.deepEqual((await listOrders(f.counter, { q: '100%' })).map(row => row.id), [first.orderId]);
+});
+
 async function cafe(options: { priced?: boolean; stocked?: boolean; configure?: boolean } = {}) {
   const [tenant] = await db.insert(tenants).values({ name: `order test ${crypto.randomUUID()}` }).returning();
   const actors = {} as Record<Role, Actor>;

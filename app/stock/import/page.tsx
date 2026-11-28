@@ -11,9 +11,9 @@ export default async function StockImportPage({ searchParams }: { searchParams: 
   const { mode } = await searchParams;
   return <><WorkspaceHeader actor={actor} title={t('Import stock file')} />
     <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="stockImport" role={actor.role} />
       <p><Link href="/ingredients">{t('← Ingredients')}</Link></p>
       <h1>{t('Import stock file')}</h1>
+      <PageTutorial topic="stockImport" role={actor.role} />
       <StockImportForm initialMode={mode === 'receipt' ? 'receipt' : 'opening'} />
     </main></>;
 }

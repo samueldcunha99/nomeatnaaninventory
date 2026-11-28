@@ -27,9 +27,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const trackingPath = `/track/${actor.tenantId}/${order.trackingToken}`;
   return <><WorkspaceHeader actor={actor} title={t('Order #{number}', { number: order.orderNumber })} />
     <main className="page order-page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="orderDetail" role={actor.role} />
       <p className="no-print"><Link href="/orders">{t('← Orders')}</Link></p>
       <div className="page-heading no-print"><h1>{t('Order #{number}', { number: order.orderNumber })}</h1><span className="badge">{t(orderLabel(order.status))}</span></div>
+      <PageTutorial topic="orderDetail" role={actor.role} />
       {order.stockReversed ? <p className="msg msg--warn no-print">{t('This order was cancelled before preparation. Its reserved stock was restored.')}</p> : null}
       {order.cancelledAfterPreparation ? <p className="msg msg--warn no-print">{t('This order was cancelled after preparation started. Materials remain used and are recorded as a cancellation loss.')}</p> : null}
       <section className="form-section order-bill">

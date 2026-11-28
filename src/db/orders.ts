@@ -3,6 +3,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, gt, gte, ilike, inArray, isNull, lt, or, sql as raw } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from './client.ts';
+import { containsText } from './search.ts';
 import { auditLog, ingredients, menuItems, orders, orderCounters, orderLines, orderLineDraws,
   orderStatusEvents, paymentEvents, recipes, stockMovements, tenants, users } from './schema.ts';
 import { assertPermission, hasPermission, type Actor } from '../lib/auth.ts';
@@ -159,20 +160,26 @@ export async function createOrder(actor: Actor, input: CreateOrderInput) {
   });
 }
 
-export async function listOrders(actor: Actor, options: { day?: string; status?: string; search?: string; q?: string; limit?: number } = {}) {
+export async function listOrders(actor: Actor, options: { day?: string; status?: string; search?: string; q?: string; limit?: number; beforeOrderNumber?: number } = {}) {
   assertPermission(actor.role, 'orders.view');
   const start = options.day ? istDayStart(options.day) : undefined, end = options.day ? istDayAfter(options.day) : undefined;
   if (options.day && !start) throw new RangeError('Choose a valid order date.');
   const status = options.status && options.status !== 'all' ? z.enum(ORDER_STATUSES).parse(options.status) : undefined;
   const search = (options.search ?? options.q)?.trim().slice(0, 120);
-  const orderNumber = search && /^\d+$/.test(search) && Number.isSafeInteger(Number(search)) && Number(search) < 2147483647 ? Number(search) : undefined;
+  const digits = search?.match(/^#?(\d+)$/)?.[1];
+  const orderNumber = digits && Number(digits) <= 2147483647 ? Number(digits) : undefined;
   const limit = Math.min(200, Math.max(1, Number.isSafeInteger(options.limit) ? options.limit! : 100));
   const rows = await db.select({ id: orders.id, orderNumber: orders.orderNumber, orderType: orders.orderType, status: orders.status,
     customerName: orders.customerName, createdAt: orders.createdAt, totalPaise: orders.totalPaise, paymentStatus: orders.paymentStatus,
     stockReversed: orders.stockReversed, cancelledAfterPreparation: orders.cancelledAfterPreparation }).from(orders).where(and(
       eq(orders.tenantId, actor.tenantId), isNull(orders.deletedAt), start ? gte(orders.createdAt, start) : undefined,
       end ? lt(orders.createdAt, end) : undefined, status ? eq(orders.status, status) : undefined,
-      search ? or(ilike(orders.customerName, `%${search}%`), orderNumber !== undefined ? eq(orders.orderNumber, orderNumber) : undefined) : undefined,
+      search ? or(ilike(orders.customerName, containsText(search)), orderNumber !== undefined ? eq(orders.orderNumber, orderNumber) : undefined) : undefined,
+      // Use the database timestamp directly, retaining microseconds across page boundaries.
+      options.beforeOrderNumber === undefined ? undefined : raw`(${orders.createdAt}, ${orders.orderNumber}) < (
+        select cursor_order.created_at, cursor_order.order_number from orders cursor_order
+        where cursor_order.tenant_id = ${actor.tenantId} and cursor_order.order_number = ${options.beforeOrderNumber}
+      )`,
     )).orderBy(desc(orders.createdAt), desc(orders.orderNumber)).limit(limit);
   return rows.map(row => ({ ...row, totalPaise: BigInt(row.totalPaise), status: row.status as OrderStatus, orderType: row.orderType as OrderType }));
 }

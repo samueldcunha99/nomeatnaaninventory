@@ -133,6 +133,14 @@ test('every stored scale has an exact inverse, for putting a value back in a box
   }
 });
 
+test('an exact threshold in packs survives an edit even when it needs ten decimal places', () => {
+  for (const pack of [128, 384]) {
+    const entered = '0.0000078125';
+    const stored = purchaseUnitsToMilliBase(entered, pack);
+    assert.equal(milliBaseToPurchaseUnits(stored, pack), entered);
+  }
+});
+
 test('low stock triggers at the threshold, not below it', () => {
   assert.ok(isLowStock(1000, 1000), 'exactly at the threshold counts as low');
   assert.ok(isLowStock(999, 1000));

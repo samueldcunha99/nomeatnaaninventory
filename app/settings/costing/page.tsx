@@ -26,11 +26,11 @@ export default async function CostingSettingsPage() {
       <WorkspaceHeader actor={actor} title={t("Costing settings")} />
 
       <main className="page" id="main-content" tabIndex={-1}>
-      <PageTutorial topic="costingSettings" role={actor.role} />
         <p>
           <Link href="/recipes">{t("← Recipes")}</Link>
         </p>
         <h1>{t("What an hour costs")}</h1>
+        <PageTutorial topic="costingSettings" role={actor.role} />
         <p className="prose-note">{t(" Ingredients come from the stock ledger on their own. These two are the part the ledger cannot see: the time a batch takes, priced. Set them once and every recipe in the catalogue recosts itself. ")}</p>
 
         <RatesForm

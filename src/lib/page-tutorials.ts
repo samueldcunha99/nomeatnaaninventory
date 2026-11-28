@@ -8,6 +8,14 @@ const step = (text: Text, roles?: readonly Role[]): Step => ({ text, roles });
 const managers = ['owner', 'manager'] as const;
 
 export const pageTutorials = {
+  accessDenied: {
+    description: ['Your staff role does not have access to the requested task.', 'आपकी भूमिका को इस काम की अनुमति नहीं है।', 'तुमच्या भूमिकेला हे काम करण्याची परवानगी नाही.'],
+    steps: [
+      step(['On a shared device, sign out if someone else is signed in. Then sign in with your own account.', 'साझा डिवाइस पर अगर किसी और का खाता खुला है, तो साइन आउट करें। फिर अपने खाते से साइन इन करें।', 'सामायिक उपकरणावर दुसऱ्याचे खाते उघडे असल्यास साइन आउट करा. मग तुमच्या स्वतःच्या खात्याने साइन इन करा.']),
+      step(['If this task is part of your shift, ask the owner to check your role.', 'अगर यह काम आपकी शिफ्ट का हिस्सा है, तो मालिक से अपनी भूमिका जाँचने को कहें।', 'हे काम तुमच्या पाळीचा भाग असल्यास मालकाला तुमची भूमिका तपासायला सांगा.']),
+    ],
+    result: ['You can use the navigation to return to the tasks available to you.', 'अपने लिए उपलब्ध कामों पर लौटने के लिए नेविगेशन का उपयोग करें।', 'तुमच्यासाठी उपलब्ध कामांवर परतण्यासाठी नेव्हिगेशन वापरा.'],
+  },
   stockImport: {
     description: ['Import an ingredient list, verified opening stock or a delivery from a CSV file.', 'CSV फ़ाइल से सामग्री सूची, सत्यापित शुरुआती स्टॉक या डिलीवरी आयात करें।', 'CSV फाइलमधून साहित्य यादी, पडताळलेला सुरुवातीचा साठा किंवा डिलिव्हरी आयात करा.'],
     steps: [

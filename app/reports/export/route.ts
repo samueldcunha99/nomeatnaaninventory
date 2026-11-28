@@ -1,6 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { requirePermission } from '../../../src/auth/server.ts';
+import { requireSession } from '../../../src/auth/server.ts';
+import { hasPermission } from '../../../src/lib/auth.ts';
 import { db } from '../../../src/db/client.ts';
 import { recipes } from '../../../src/db/schema.ts';
 import { getDailyReport } from '../../../src/db/daily-report.ts';
@@ -12,9 +13,11 @@ const RecipeId = z.string().uuid();
 const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store, max-age=0', Pragma: 'no-cache' };
 
 export async function GET(request: Request) {
-  const actor = await requirePermission('production.record');
-  await requirePermission('recipes.view');
+  const actor = await requireSession();
   const t = await getTranslations();
+  if (!hasPermission(actor.role, 'production.record') || !hasPermission(actor.role, 'recipes.view')) {
+    return new Response(t('Access restricted'), { status: 403, headers: PRIVATE_HEADERS });
+  }
   const params = new URL(request.url).searchParams;
   const day = params.get('day') ?? istToday();
   if (!istDayStart(day)) return new Response(t('Choose a valid calendar date.'), { status: 400, headers: PRIVATE_HEADERS });
