@@ -1,0 +1,40 @@
+{
+  "target": "Isolated localhost qa_suite database",
+  "results": [
+    {
+      "name": "Unpriced opening quantity dilutes the first paid purchase",
+      "status": "reproduced",
+      "evidence": "1 kg with unknown value plus 1 kg at INR 500 yields a supposedly known INR 250/kg rate."
+    },
+    {
+      "name": "A missing overhead rate becomes zero",
+      "status": "reproduced",
+      "evidence": "Stored kitchen rate is NULL, but loadOverheadRates supplies 0 to costing."
+    },
+    {
+      "name": "Untimed sub-recipe overhead is not flagged at the parent",
+      "status": "reproduced",
+      "evidence": "Parent reports applied overhead and INR 91 total while child overhead remains unknown."
+    },
+    {
+      "name": "Menu portions can be reinterpreted by changing recipe yield units",
+      "status": "reproduced",
+      "evidence": "The writer accepts g to units with an existing portion; its cost moves from INR 10 to INR 1000 without editing the portion."
+    },
+    {
+      "name": "Unknown ingredient rate is presented as zero in the read model",
+      "status": "reproduced",
+      "evidence": "Ingredient row supplies rate 0 while the costing lookup correctly refuses the same ingredient as unpriced."
+    },
+    {
+      "name": "An unused production shelf can change measurement type",
+      "status": "reproduced",
+      "evidence": "Shelf now says count while the producing recipe still says weight."
+    },
+    {
+      "name": "Sub-resolution batch usage causes a raw database constraint error",
+      "status": "reproduced",
+      "evidence": "A quarter batch rounds its 0.001 g ingredient to zero, causing stock_movements_qty_nonzero; the transaction correctly rolls back."
+    }
+  ]
+}

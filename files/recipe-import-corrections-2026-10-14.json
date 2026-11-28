@@ -1,0 +1,20 @@
+{
+  "sourceHash": "25cc74ce2ba5f10c803328be2e7186ce4750ff44adac0d7ec776ac57bc49e903",
+  "confirmedQuantities": [
+    {
+      "sheet": "Cloud kitchen dessert",
+      "cell": "B246",
+      "ingredient": "Maida",
+      "asWritten": "1.450 gm",
+      "quantityMilliBase": "1450000",
+      "unitType": "weight",
+      "confirmation": "User clarified 1450 on 14 October 2026"
+    }
+  ],
+  "pendingYieldUnits": [
+    "White chocolate namelaka",
+    "Graham cracker",
+    "Belgium chocolate ganache",
+    "Blueberry compote"
+  ]
+}

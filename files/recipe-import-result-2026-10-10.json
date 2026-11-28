@@ -1,0 +1,403 @@
+{
+  "source": "No Meat Naan shop Product Recipe.xlsx",
+  "sourceHash": "25cc74ce2ba5f10c803328be2e7186ce4750ff44adac0d7ec776ac57bc49e903",
+  "commit": true,
+  "createdIngredients": [
+    {
+      "key": "Basil:weight",
+      "name": "Basil",
+      "id": "c5bc344a-f8a0-48b6-b03b-97eb49426e9b"
+    },
+    {
+      "key": "Cashew:weight",
+      "name": "Cashew",
+      "id": "2b8ffe9f-6ae5-4edd-b7e1-d5f7d1d9cbfe"
+    },
+    {
+      "key": "Oil:weight",
+      "name": "Oil",
+      "id": "9500c8d7-12d1-436e-84e8-fa163f847cf4"
+    },
+    {
+      "key": "Garlic:weight",
+      "name": "Garlic",
+      "id": "b932ba38-d5c8-45eb-bd21-e7e21ce10829"
+    },
+    {
+      "key": "Salt:weight",
+      "name": "Salt",
+      "id": "6e325c94-4baa-4891-b8d7-938d20916f7f"
+    },
+    {
+      "key": "Black pepper:weight",
+      "name": "Black pepper",
+      "id": "ef613c22-e46a-47e8-bbc2-1c5f434c4189"
+    },
+    {
+      "key": "Cheese:weight",
+      "name": "Cheese",
+      "id": "074696e8-8fa1-42d6-8e6a-0f4790febb12"
+    },
+    {
+      "key": "Lemon:weight",
+      "name": "Lemon",
+      "id": "97f38836-eeb8-4f1c-8808-255dd25d7d60"
+    },
+    {
+      "key": "Caster sugar:weight",
+      "name": "Caster sugar",
+      "id": "a596e3ad-cb82-433e-8495-b2d6f5bd72e6"
+    },
+    {
+      "key": "Water:volume",
+      "name": "Water (measured in ml)",
+      "id": "cb210e6e-4c41-4805-bc19-4655989b6589"
+    },
+    {
+      "key": "Citric acid:weight",
+      "name": "Citric acid",
+      "id": "b0a41b04-8b9f-4a52-8a41-0c3e450733ae"
+    },
+    {
+      "key": "Condensed milk:weight",
+      "name": "Condensed milk",
+      "id": "1922a7ab-9f2d-4be5-8ec7-6aa69d67a8e4"
+    },
+    {
+      "key": "Butter:weight",
+      "name": "Butter",
+      "id": "fb84a7c9-9ffd-42e8-8273-82ff8b06c319"
+    },
+    {
+      "key": "Lemon juice:weight",
+      "name": "Lemon juice",
+      "id": "ad0a3e1a-8225-44ba-9291-27d5e4fd5021"
+    },
+    {
+      "key": "Sugar:weight",
+      "name": "Sugar",
+      "id": "7e6a3f2d-a795-4b3b-b555-8c7b87760fa1"
+    },
+    {
+      "key": "Lemon zest:weight",
+      "name": "Lemon zest",
+      "id": "3d4bf690-abce-4ab8-8a2d-55239b2ae22e"
+    },
+    {
+      "key": "Banana puree:weight",
+      "name": "Banana puree",
+      "id": "9fba0525-f7e4-4ff9-9061-2595c093c596"
+    },
+    {
+      "key": "Agar agar:weight",
+      "name": "Agar agar",
+      "id": "476812b6-7314-4aba-ae6c-bc5cd3fe3f7b"
+    },
+    {
+      "key": "Dark chocolate (vh)46/:weight",
+      "name": "Dark chocolate (vh)46/",
+      "id": "05dd6bff-e94e-45a5-81aa-72cd8e80af13"
+    },
+    {
+      "key": "Liquid glucose:weight",
+      "name": "Liquid glucose",
+      "id": "e7c8e3fd-5480-4574-8df2-fcff38582968"
+    },
+    {
+      "key": "Fresh cream:weight",
+      "name": "Fresh cream",
+      "id": "f91146e3-9893-4be8-b263-5bfcdbcfe9eb"
+    },
+    {
+      "key": "Brown sugar:weight",
+      "name": "Brown sugar",
+      "id": "0cd03b9d-dc28-42a7-aedb-19032357d6f5"
+    },
+    {
+      "key": "Flax seeds:weight",
+      "name": "Flax seeds",
+      "id": "a06e3fc6-c05f-43e7-a0d8-681fcc09661c"
+    },
+    {
+      "key": "Vanilla essence:weight",
+      "name": "Vanilla essence",
+      "id": "199b7ac1-ae0e-4709-a48a-b95e8dc86d62"
+    },
+    {
+      "key": "Maida:weight",
+      "name": "Maida",
+      "id": "19d9d871-64e7-4860-90ed-7bb428126ccb"
+    },
+    {
+      "key": "Baking soda:weight",
+      "name": "Baking soda",
+      "id": "a6b7027e-ca23-41ad-b970-aa1fcebb5ee4"
+    },
+    {
+      "key": "Corn flour:weight",
+      "name": "Corn flour",
+      "id": "35ac6d63-a6b0-44b1-a5ff-613f2aeaef0f"
+    },
+    {
+      "key": "Cocoa powder:weight",
+      "name": "Cocoa powder",
+      "id": "e994b29f-5255-4744-a651-81eda3d2966b"
+    },
+    {
+      "key": "Coffee powder:weight",
+      "name": "Coffee powder",
+      "id": "0f159d7f-07ed-4764-8434-9312f0742101"
+    },
+    {
+      "key": "Dark chocolate:weight",
+      "name": "Dark chocolate",
+      "id": "d96f73b1-1ca1-4f11-9401-8995306b4ed1"
+    },
+    {
+      "key": "Baking powder:weight",
+      "name": "Baking powder",
+      "id": "31105b97-d605-427c-a517-a560bd7d104c"
+    },
+    {
+      "key": "Vinegar:weight",
+      "name": "Vinegar",
+      "id": "859f4e95-f2d5-4d61-a54f-7e14b6f250c9"
+    },
+    {
+      "key": "Curd:weight",
+      "name": "Curd",
+      "id": "c6f452d1-2530-4b1d-aef6-db26e4d88828"
+    },
+    {
+      "key": "Water:weight",
+      "name": "Water (measured in g)",
+      "id": "af75d842-772b-467d-a237-b894e079e475"
+    },
+    {
+      "key": "Van houten chocolate (46.5%):weight",
+      "name": "Van houten chocolate (46.5%)",
+      "id": "7ce71a85-8588-4abf-a807-6a5e954cc59c"
+    },
+    {
+      "key": "Dark chocolate morde:weight",
+      "name": "Dark chocolate morde",
+      "id": "34377b44-a151-405a-b412-f3b9cd0f5915"
+    },
+    {
+      "key": "Milk:weight",
+      "name": "Milk",
+      "id": "4c2a11e3-a521-4f92-ad69-ed297c37dfd6"
+    },
+    {
+      "key": "Yeast:weight",
+      "name": "Yeast",
+      "id": "f05174fc-2310-4dec-b888-e96a64da71f8"
+    },
+    {
+      "key": "Cinnamon powder:weight",
+      "name": "Cinnamon powder",
+      "id": "d36559f4-73c4-45b9-a64c-2ac05e88ff22"
+    },
+    {
+      "key": "Walnut:weight",
+      "name": "Walnut",
+      "id": "4420becc-e1c8-4e9b-b02e-c491045a9582"
+    },
+    {
+      "key": "Bora sugar:weight",
+      "name": "Bora sugar",
+      "id": "d2966a92-98ea-48db-a680-513c15b179b4"
+    },
+    {
+      "key": "Almond flour:weight",
+      "name": "Almond flour",
+      "id": "531bfa1f-3955-496b-950d-e3a90fc3bc43"
+    },
+    {
+      "key": "Cream cheese:weight",
+      "name": "Cream cheese",
+      "id": "87f03eaa-dcd0-43cb-b7fc-922cb140c565"
+    },
+    {
+      "key": "Digestive biscuit:weight",
+      "name": "Digestive biscuit",
+      "id": "95f324ed-cb9b-4b3c-952c-4c7cc85f8dee"
+    },
+    {
+      "key": "Banana:weight",
+      "name": "Banana",
+      "id": "4df178de-0d71-4a94-9e26-fc9ebaec2c2c"
+    },
+    {
+      "key": "Van houten chocolate 45/:weight",
+      "name": "Van houten chocolate 45/",
+      "id": "e7467dca-9cf9-4f89-b2c1-37625d938b9c"
+    },
+    {
+      "key": "Vanilla:weight",
+      "name": "Vanilla",
+      "id": "3911e913-2345-49cf-931a-9c30909fff77"
+    },
+    {
+      "key": "Millet flour:weight",
+      "name": "Millet flour",
+      "id": "76fc231b-fd2c-4862-a694-87f9cb80de11"
+    },
+    {
+      "key": "Whole wheat flour:weight",
+      "name": "Whole wheat flour",
+      "id": "bd7d3eff-7fbd-4c53-b556-2df15df0999b"
+    },
+    {
+      "key": "Oat flour:weight",
+      "name": "Oat flour",
+      "id": "bfaafdc2-fed9-4c43-8c70-0724a62f32dc"
+    },
+    {
+      "key": "Sugar free sugar:weight",
+      "name": "Sugar free sugar",
+      "id": "ddb27ee0-5a74-4a76-868b-d7688dcce5db"
+    },
+    {
+      "key": "Milk powder:weight",
+      "name": "Milk powder",
+      "id": "e3e9cdca-8690-466d-80d1-b1d43ef86f2c"
+    },
+    {
+      "key": "Custard powder:weight",
+      "name": "Custard powder",
+      "id": "bbbe5f0d-7c11-4af1-bdf0-933004b70c9b"
+    },
+    {
+      "key": "Cardamom powder:weight",
+      "name": "Cardamom powder",
+      "id": "9fc7a6dc-8e2d-47a5-91b4-2fad83ead924"
+    },
+    {
+      "key": "Pistachio:weight",
+      "name": "Pistachio",
+      "id": "7d65336d-9cf1-4c25-ae11-038ef4203f1c"
+    },
+    {
+      "key": "White chocolate:weight",
+      "name": "White chocolate",
+      "id": "a6cdde9a-f540-42cd-ad24-61b01e0db6c9"
+    },
+    {
+      "key": "Chocolate 55%:weight",
+      "name": "Chocolate 55%",
+      "id": "5abf77a1-dac4-4810-9a65-edc72e0c6f3e"
+    }
+  ],
+  "createdRecipes": [
+    {
+      "key": "No meat naan:999",
+      "name": "Pesto sauce",
+      "id": "50813866-02d4-4981-ae44-e69123be108d"
+    },
+    {
+      "key": "No meat naan:1322",
+      "name": "Brazilian lemonade (version 1)",
+      "id": "ebe382ea-a097-4a8b-bec6-8a7a444ecaed"
+    },
+    {
+      "key": "Cloud kitchen dessert:72",
+      "name": "Lemon curd (version 1)",
+      "id": "b2d548bd-98c4-4d3f-aa08-61972481794d"
+    },
+    {
+      "key": "Cloud kitchen dessert:82",
+      "name": "Banana compote",
+      "id": "2aa59f4a-b0c0-4f40-b738-8912307a3b95"
+    },
+    {
+      "key": "Cloud kitchen dessert:112",
+      "name": "Dark chocolate ganache",
+      "id": "099d6a81-dc66-4248-ac85-8cae92223a31"
+    },
+    {
+      "key": "Cloud kitchen dessert:142",
+      "name": "Double chocolate chunk cookies",
+      "id": "235e8ef8-0721-43c6-a559-eb0c650c0ecb"
+    },
+    {
+      "key": "Cloud kitchen dessert:414",
+      "name": "Marble pound cake",
+      "id": "9aeb0932-902a-4d7c-a289-6633f6cdc53a"
+    },
+    {
+      "key": "Cloud kitchen dessert:478",
+      "name": "Plain brownies (version 1)",
+      "id": "10b42758-35a2-46db-ab6b-4232e048ab12"
+    },
+    {
+      "key": "Cloud kitchen dessert:493",
+      "name": "Cinnamon roll",
+      "id": "9aa7e19d-e64b-49b3-9aa2-6825fb470479"
+    },
+    {
+      "key": "Cloud kitchen dessert:542",
+      "name": "Walnut brownies",
+      "id": "15a9c389-d3a0-4e56-98ab-b86ff254b70e"
+    },
+    {
+      "key": "Cloud kitchen dessert:558",
+      "name": "Tart dough",
+      "id": "43f2673e-7cb6-439f-94c9-2e3fdc1316f6"
+    },
+    {
+      "key": "Cloud kitchen dessert:641",
+      "name": "Plain cheesecake (version 2)",
+      "id": "6c868daa-13aa-4de1-a776-2b522214edd4"
+    },
+    {
+      "key": "Cloud kitchen dessert:768",
+      "name": "Vanilla frosting bun maska",
+      "id": "4ddba2ba-3316-44b1-88fa-0f76d985ab42"
+    },
+    {
+      "key": "Cloud kitchen dessert:998",
+      "name": "Guilt free millet pound cake (loaf)",
+      "id": "ab17299f-8a20-4d1f-804a-e3e9ea807806"
+    },
+    {
+      "key": "Cloud kitchen dessert:1018",
+      "name": "Plain brownies (version 2)",
+      "id": "3a88d33f-60c5-424f-9834-fbdba2470c80"
+    },
+    {
+      "key": "Cloud kitchen dessert:1041",
+      "name": "Butter cookies",
+      "id": "35ed01a0-334e-491f-b259-89aaef3615f2"
+    },
+    {
+      "key": "Cloud kitchen dessert:1569",
+      "name": "Meridian chocolate sponge",
+      "id": "f8ef6842-8c8c-4486-8f33-edbfad33f21a"
+    },
+    {
+      "key": "Cloud kitchen dessert:1584",
+      "name": "Meridian caramel",
+      "id": "d8e0d69d-f1d7-47b8-b054-f8e7a0368313"
+    },
+    {
+      "key": "Cloud kitchen dessert:1599",
+      "name": "Meridian chocolate ganache 55%",
+      "id": "70b7b152-76a2-4855-92c6-9107e658d6f4"
+    }
+  ],
+  "tenant": "NoMeatNaan",
+  "before": {
+    "stockMovements": 0,
+    "menuItems": 0,
+    "ingredients": 0,
+    "recipes": 0
+  },
+  "after": {
+    "ingredients": 57,
+    "recipes": 19,
+    "stockMovements": 0,
+    "menuItems": 0
+  },
+  "verified": true
+}

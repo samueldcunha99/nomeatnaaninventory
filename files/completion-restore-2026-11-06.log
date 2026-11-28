@@ -1,0 +1,79 @@
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'constraint "tenants_sales_tax_config" of relation "tenants" does not exist, skipping',
+  file: 'tablecmds.c',
+  line: '12672',
+  routine: 'ATExecDropConstraint'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'role "qa_admin" has already been granted membership in role "cafe_app" by role "qa_admin"',
+  where: 'SQL statement "grant cafe_app to qa_admin"\n' +
+    'PL/pgSQL function inline_code_block line 7 at EXECUTE',
+  file: 'user.c',
+  line: '1891',
+  routine: 'AddRoleMems'
+}
+cafe_app refreshed with data access to application tables only
+migrations applied
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '135',
+  routine: 'CreateSchemaCommand'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '210',
+  routine: 'transformCreateStmt'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'role "qa_admin" has already been granted membership in role "cafe_app" by role "qa_admin"',
+  where: 'SQL statement "grant cafe_app to qa_admin"\n' +
+    'PL/pgSQL function inline_code_block line 7 at EXECUTE',
+  file: 'user.c',
+  line: '1891',
+  routine: 'AddRoleMems'
+}
+cafe_app refreshed with data access to application tables only
+migrations applied
+Initial tenant and owner created. Remove BOOTSTRAP_* variables from the secure shell.
+Runtime role reads/writes app data and cannot create or alter tables.
+Restricted runtime wrote valued stock, production/correction, order, usage, status and payments. Every append-only guard rejected a runtime maintenance bypass.
+Backup written: C:\Users\samue\AppData\Local\Temp\cafe-deploy-check-Y61mFo\cafe-2026-11-06T06-00-04-836Z.dump. Copy the dump and its .json manifest to off-site storage.
+drizzle.__drizzle_migrations: 13 rows, matches backup snapshot
+public.audit_log: 15 rows, matches backup snapshot
+public.ingredient_stock: 2 rows, matches backup snapshot
+public.ingredients: 2 rows, matches backup snapshot
+public.menu_items: 1 rows, matches backup snapshot
+public.order_counters: 1 rows, matches backup snapshot
+public.order_line_draws: 1 rows, matches backup snapshot
+public.order_lines: 1 rows, matches backup snapshot
+public.order_status_events: 3 rows, matches backup snapshot
+public.orders: 1 rows, matches backup snapshot
+public.payment_events: 1 rows, matches backup snapshot
+public.production_reversals: 1 rows, matches backup snapshot
+public.production_runs: 2 rows, matches backup snapshot
+public.recipe_lines: 1 rows, matches backup snapshot
+public.recipes: 1 rows, matches backup snapshot
+public.sessions: 0 rows, matches backup snapshot
+public.stock_movements: 8 rows, matches backup snapshot
+public.suppliers: 0 rows, matches backup snapshot
+public.tenants: 1 rows, matches backup snapshot
+public.users: 1 rows, matches backup snapshot
+RESTORE OK. The test database remains available for inspection; do not point production at it.
+Deployment scripts rehearsed against native PostgreSQL.

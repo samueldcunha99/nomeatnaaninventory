@@ -1,0 +1,22 @@
+{
+  "source": "No Meat Naan shop Product Recipe.xlsx",
+  "sourceHash": "25cc74ce2ba5f10c803328be2e7186ce4750ff44adac0d7ec776ac57bc49e903",
+  "runDate": "2026-10-14",
+  "commit": false,
+  "createdIngredients": [],
+  "createdRecipes": [],
+  "tenant": "NoMeatNaan",
+  "before": {
+    "stockMovements": 0,
+    "menuItems": 0,
+    "ingredients": 60,
+    "recipes": 20
+  },
+  "after": {
+    "ingredients": 60,
+    "recipes": 20,
+    "stockMovements": 0,
+    "menuItems": 0
+  },
+  "verified": true
+}

@@ -1,0 +1,31 @@
+{
+  "role": {
+    "superuser": false,
+    "create_database": false,
+    "create_role": false,
+    "bypass_rls": false,
+    "can_create_tables": false
+  },
+  "triggers": [
+    {
+      "table_name": "production_runs",
+      "name": "production_runs_no_delete",
+      "enabled": "O"
+    },
+    {
+      "table_name": "production_runs",
+      "name": "production_runs_no_update",
+      "enabled": "O"
+    },
+    {
+      "table_name": "stock_movements",
+      "name": "stock_movements_no_delete",
+      "enabled": "O"
+    },
+    {
+      "table_name": "stock_movements",
+      "name": "stock_movements_no_update",
+      "enabled": "O"
+    }
+  ]
+}

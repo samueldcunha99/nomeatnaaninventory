@@ -1,0 +1,111 @@
+{
+  "target": "https://nomeatnaaninventory.netlify.app",
+  "checks": [
+    {
+      "route": "/api/health",
+      "status": 200,
+      "durationMs": 6670
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "durationMs": 426
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "durationMs": 4599
+    },
+    {
+      "route": "/ingredients",
+      "status": 200,
+      "durationMs": 1954
+    },
+    {
+      "route": "/ingredients/new",
+      "status": 200,
+      "durationMs": 831
+    },
+    {
+      "route": "/recipes",
+      "status": 200,
+      "durationMs": 2324
+    },
+    {
+      "route": "/recipes/new",
+      "status": 200,
+      "durationMs": 1863
+    },
+    {
+      "route": "/stock/receipt",
+      "status": 200,
+      "durationMs": 1969
+    },
+    {
+      "route": "/stock/adjust",
+      "status": 200,
+      "durationMs": 1246
+    },
+    {
+      "route": "/stock/history",
+      "status": 200,
+      "durationMs": 1752
+    },
+    {
+      "route": "/stock/low",
+      "status": 200,
+      "durationMs": 1148
+    },
+    {
+      "route": "/production",
+      "status": 200,
+      "durationMs": 3200
+    },
+    {
+      "route": "/reports",
+      "status": 200,
+      "durationMs": 3375
+    },
+    {
+      "route": "/settings/costing",
+      "status": 200,
+      "durationMs": 1194
+    },
+    {
+      "route": "/settings/users",
+      "status": 200,
+      "durationMs": 1141
+    },
+    {
+      "route": "/recipes",
+      "status": 200,
+      "durationMs": 2230
+    },
+    {
+      "route": "/recipes/2aa59f4a-b0c0-4f40-b738-8912307a3b95/cost",
+      "status": 200,
+      "durationMs": 2985
+    },
+    {
+      "route": "/recipes/2aa59f4a-b0c0-4f40-b738-8912307a3b95/edit",
+      "status": 200,
+      "durationMs": 2633
+    },
+    {
+      "route": "/recipes/2aa59f4a-b0c0-4f40-b738-8912307a3b95/menu",
+      "status": 200,
+      "durationMs": 1977
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "durationMs": 3172
+    },
+    {
+      "route": "/reports",
+      "status": 307,
+      "durationMs": 1891
+    }
+  ],
+  "businessMutations": 0
+}

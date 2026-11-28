@@ -1,0 +1,61 @@
+▲ Next.js 16.4.5 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 44ms
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.1s
+  Running TypeScript ...
+  Finished TypeScript in 13.9s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/25) ...
+  Generating static pages using 15 workers (6/25) 
+  Generating static pages using 15 workers (12/25) 
+  Generating static pages using 15 workers (18/25) 
+✓ Generating static pages using 15 workers (25/25) in 436ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/health
+├ ƒ /ingredients
+├ ƒ /ingredients/[id]
+├ ƒ /ingredients/new
+├ ƒ /kitchen
+├ ƒ /login
+├ ƒ /orders
+├ ƒ /orders/[id]
+├ ƒ /orders/new
+├ ƒ /production
+├ ƒ /production/[date]
+├ ƒ /recipes
+├ ƒ /recipes/[id]/cost
+├ ƒ /recipes/[id]/edit
+├ ƒ /recipes/[id]/menu
+├ ƒ /recipes/new
+├ ƒ /reports
+├ ƒ /reports/export
+├ ƒ /reports/sales
+├ ƒ /reports/sales/export
+├ ƒ /settings/costing
+├ ƒ /settings/password
+├ ƒ /settings/sales
+├ ƒ /settings/users
+├ ƒ /stock/adjust
+├ ƒ /stock/history
+├ ƒ /stock/low
+├ ƒ /stock/opening
+├ ƒ /stock/receipt
+└ ƒ /track/[tenantId]/[token]
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,74 @@
+{
+  "target": "Isolated localhost qa_ui database",
+  "date": "2026-11-06",
+  "results": [
+    {
+      "name": "Kitchen sign-in opens its working board",
+      "result": "pass"
+    },
+    {
+      "name": "Owner screens render in English, Hindi and Marathi",
+      "result": "pass"
+    },
+    {
+      "name": "Anonymous protected pages and CSV exports require sign-in",
+      "result": "pass"
+    },
+    {
+      "name": "Simultaneous receipt retries add exactly one delivery",
+      "result": "pass"
+    },
+    {
+      "name": "Opening valuation preserves existing quantity and does not become a delivery",
+      "result": "pass"
+    },
+    {
+      "name": "Zero hourly rates render unchanged and survive the actual settings form",
+      "result": "pass"
+    },
+    {
+      "name": "Sales setup is explicit and saved through its form",
+      "result": "pass"
+    },
+    {
+      "name": "Counter order, retry, printable bill and cost visibility work",
+      "result": "pass"
+    },
+    {
+      "name": "Public tracking works without login, with no private fields or caching",
+      "result": "pass"
+    },
+    {
+      "name": "Kitchen advances status without another stock deduction",
+      "result": "pass"
+    },
+    {
+      "name": "Manual payment retry and complete-order sales snapshots are preserved",
+      "result": "pass"
+    },
+    {
+      "name": "Cancellation restores the newest unprepared order once",
+      "result": "pass"
+    },
+    {
+      "name": "Staff table submits the selected later row role",
+      "result": "pass"
+    },
+    {
+      "name": "Own-password form revokes existing sessions on a disposable account",
+      "result": "pass"
+    },
+    {
+      "name": "Production reversal form keeps original history and restores quantities",
+      "result": "pass"
+    },
+    {
+      "name": "Tiny production quantities return an actionable form error without writes",
+      "result": "pass"
+    },
+    {
+      "name": "CSV exports keep local filters, translations and role restrictions",
+      "result": "pass"
+    }
+  ]
+}

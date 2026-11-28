@@ -1,0 +1,44 @@
+{
+  "source": "No Meat Naan shop Product Recipe.xlsx",
+  "sourceHash": "25cc74ce2ba5f10c803328be2e7186ce4750ff44adac0d7ec776ac57bc49e903",
+  "runDate": "2026-10-14",
+  "commit": true,
+  "createdIngredients": [
+    {
+      "key": "Sea salt:weight",
+      "name": "Sea salt",
+      "id": "75b12655-1d91-4236-b933-922d6c164244"
+    },
+    {
+      "key": "Gluten powder:weight",
+      "name": "Gluten powder",
+      "id": "f469fb14-6e19-49f0-a36a-02b5aff0f6a0"
+    },
+    {
+      "key": "Thyme:weight",
+      "name": "Thyme",
+      "id": "eac0e91e-819e-4a92-8491-67b91d646cb8"
+    }
+  ],
+  "createdRecipes": [
+    {
+      "key": "Cloud kitchen dessert:1060",
+      "name": "Focaccia dough starter",
+      "id": "2261aa29-a361-4a53-8faf-3d57e7267380"
+    }
+  ],
+  "tenant": "NoMeatNaan",
+  "before": {
+    "stockMovements": 0,
+    "menuItems": 0,
+    "ingredients": 57,
+    "recipes": 19
+  },
+  "after": {
+    "ingredients": 60,
+    "recipes": 20,
+    "stockMovements": 0,
+    "menuItems": 0
+  },
+  "verified": true
+}

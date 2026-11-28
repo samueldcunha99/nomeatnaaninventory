@@ -1,0 +1,2242 @@
+TAP version 13
+# Subtest: login issues a session, and the raw token is never stored
+ok 1 - login issues a session, and the raw token is never stored
+  ---
+  duration_ms: 385.0433
+  type: 'test'
+  ...
+# Subtest: a tampered token resolves to nobody
+ok 2 - a tampered token resolves to nobody
+  ---
+  duration_ms: 90.9676
+  type: 'test'
+  ...
+# Subtest: an expired session is rejected and deleted
+ok 3 - an expired session is rejected and deleted
+  ---
+  duration_ms: 46.3392
+  type: 'test'
+  ...
+# Subtest: the expired-session sweep removes only expired rows
+ok 4 - the expired-session sweep removes only expired rows
+  ---
+  duration_ms: 84.3368
+  type: 'test'
+  ...
+# Subtest: logout destroys the session server-side
+ok 5 - logout destroys the session server-side
+  ---
+  duration_ms: 84.9686
+  type: 'test'
+  ...
+# Subtest: a counter user is blocked from user management at the database layer
+ok 6 - a counter user is blocked from user management at the database layer
+  ---
+  duration_ms: 78.8833
+  type: 'test'
+  ...
+# Subtest: a user cannot deactivate themselves or change their own role
+ok 7 - a user cannot deactivate themselves or change their own role
+  ---
+  duration_ms: 58.8558
+  type: 'test'
+  ...
+# Subtest: a manager cannot promote anyone to owner
+ok 8 - a manager cannot promote anyone to owner
+  ---
+  duration_ms: 105.891
+  type: 'test'
+  ...
+# Subtest: a manager cannot deactivate or demote an owner
+ok 9 - a manager cannot deactivate or demote an owner
+  ---
+  duration_ms: 156.8194
+  type: 'test'
+  ...
+# Subtest: a deactivated account can be put back, rather than duplicated
+ok 10 - a deactivated account can be put back, rather than duplicated
+  ---
+  duration_ms: 151.6145
+  type: 'test'
+  ...
+# Subtest: deactivating a user kills their live sessions immediately
+ok 11 - deactivating a user kills their live sessions immediately
+  ---
+  duration_ms: 160.9047
+  type: 'test'
+  ...
+# Subtest: a deactivated user cannot log back in
+ok 12 - a deactivated user cannot log back in
+  ---
+  duration_ms: 133.9655
+  type: 'test'
+  ...
+# Subtest: a backdated production day includes recorded draws and saved output, even after recipe edits
+ok 13 - a backdated production day includes recorded draws and saved output, even after recipe edits
+  ---
+  duration_ms: 410.4188
+  type: 'test'
+  ...
+# Subtest: recipe filtering uses ledger draws, preserves unknown costs, and never includes another tenant
+ok 14 - recipe filtering uses ledger draws, preserves unknown costs, and never includes another tenant
+  ---
+  duration_ms: 160.3643
+  type: 'test'
+  ...
+# Subtest: purchases use exact Kolkata day boundaries and extra waste stays separate
+ok 15 - purchases use exact Kolkata day boundaries and extra waste stays separate
+  ---
+  duration_ms: 52.0442
+  type: 'test'
+  ...
+# Subtest: stocked preparations are consumed from their shelf without a second raw ingredient draw
+ok 16 - stocked preparations are consumed from their shelf without a second raw ingredient draw
+  ---
+  duration_ms: 121.5206
+  type: 'test'
+  ...
+# Subtest: owner and manager can report, while counter and kitchen cannot
+ok 17 - owner and manager can report, while counter and kitchen cannot
+  ---
+  duration_ms: 41.4714
+  type: 'test'
+  ...
+# Subtest: a retried production form consumes stock once, including concurrent submissions
+ok 18 - a retried production form consumes stock once, including concurrent submissions
+  ---
+  duration_ms: 235.6755
+  type: 'test'
+  ...
+# Subtest: a stale production form is refused before writing any run or usage
+ok 19 - a stale production form is refused before writing any run or usage
+  ---
+  duration_ms: 50.887
+  type: 'test'
+  ...
+# Subtest: a changed yield unit is refused without reinterpreting the measured output
+ok 20 - a changed yield unit is refused without reinterpreting the measured output
+  ---
+  duration_ms: 40.8457
+  type: 'test'
+  ...
+# Subtest: a production quantity outside exact number storage rolls back all writes
+ok 21 - a production quantity outside exact number storage rolls back all writes
+  ---
+  duration_ms: 40.6159
+  type: 'test'
+  ...
+# Subtest: the driver error is found through the wrapper, not on the surface
+ok 22 - the driver error is found through the wrapper, not on the surface
+  ---
+  duration_ms: 1.5304
+  type: 'test'
+  ...
+# Subtest: a bare error, or none, resolves to null rather than throwing
+ok 23 - a bare error, or none, resolves to null rather than throwing
+  ---
+  duration_ms: 0.2926
+  type: 'test'
+  ...
+# Subtest: a cause chain cannot loop forever
+ok 24 - a cause chain cannot loop forever
+  ---
+  duration_ms: 0.2241
+  type: 'test'
+  ...
+# Subtest: matching requires the constraint name, not just the code
+ok 25 - matching requires the constraint name, not just the code
+  ---
+  duration_ms: 0.3368
+  type: 'test'
+  ...
+# Subtest: check violations are matched separately
+ok 26 - check violations are matched separately
+  ---
+  duration_ms: 0.2239
+  type: 'test'
+  ...
+# Subtest: translating swaps known violations and passes everything else through
+ok 27 - translating swaps known violations and passes everything else through
+  ---
+  duration_ms: 1.392
+  type: 'test'
+  ...
+# Subtest: history is newest first, in seq order, with a running balance
+ok 28 - history is newest first, in seq order, with a running balance
+  ---
+  duration_ms: 253.4666
+  type: 'test'
+  ...
+# Subtest: a date filter narrows the rows but must NOT restart the balance
+ok 29 - a date filter narrows the rows but must NOT restart the balance
+  ---
+  duration_ms: 42.0147
+  type: 'test'
+  ...
+# Subtest: the balance is withheld when no single ingredient is chosen
+ok 30 - the balance is withheld when no single ingredient is chosen
+  ---
+  duration_ms: 32.7477
+  type: 'test'
+  ...
+# Subtest: multi-line receipts share a reference_id so they can be grouped
+ok 31 - multi-line receipts share a reference_id so they can be grouped
+  ---
+  duration_ms: 28.924
+  type: 'test'
+  ...
+# Subtest: lines within a single receipt group display in entry order (ascending seq)
+ok 32 - lines within a single receipt group display in entry order (ascending seq)
+  ---
+  duration_ms: 35.9476
+  type: 'test'
+  ...
+# Subtest: history pages rather than fetching an unbounded ledger
+ok 33 - history pages rather than fetching an unbounded ledger
+  ---
+  duration_ms: 40.0332
+  type: 'test'
+  ...
+# Subtest: low stock is sorted by severity, not by raw shortfall
+ok 34 - low stock is sorted by severity, not by raw shortfall
+  ---
+  duration_ms: 46.0931
+  type: 'test'
+  ...
+# Subtest: an ingredient with no threshold set only appears once actually oversold
+ok 35 - an ingredient with no threshold set only appears once actually oversold
+  ---
+  duration_ms: 39.7555
+  type: 'test'
+  ...
+# Subtest: kitchen staff cannot read history or low stock
+ok 36 - kitchen staff cannot read history or low stock
+  ---
+  duration_ms: 1.356
+  type: 'test'
+  ...
+# Subtest: history and low stock do not leak across tenants
+ok 37 - history and low stock do not leak across tenants
+  ---
+  duration_ms: 36.3271
+  type: 'test'
+  ...
+# Subtest: every numeric field crossing the driver boundary is a number, not a string
+ok 38 - every numeric field crossing the driver boundary is a number, not a string
+  ---
+  duration_ms: 29.8547
+  type: 'test'
+  ...
+# Subtest: deliveries counts receipts, not the lines on them
+ok 39 - deliveries counts receipts, not the lines on them
+  ---
+  duration_ms: 61.3114
+  type: 'test'
+  ...
+# Subtest: lines of one receipt read in entry order, newest groups still first
+ok 40 - lines of one receipt read in entry order, newest groups still first
+  ---
+  duration_ms: 3.2858
+  type: 'test'
+  ...
+# Subtest: rows without a reference id are left exactly where they are
+ok 41 - rows without a reference id are left exactly where they are
+  ---
+  duration_ms: 0.3372
+  type: 'test'
+  ...
+# Subtest: two adjacent receipts are ordered independently, not merged
+ok 42 - two adjacent receipts are ordered independently, not merged
+  ---
+  duration_ms: 0.4923
+  type: 'test'
+  ...
+# Subtest: reordering never adds, drops or duplicates a row
+ok 43 - reordering never adds, drops or duplicates a row
+  ---
+  duration_ms: 0.545
+  type: 'test'
+  ...
+# Subtest: a receipt straddling a page boundary loses no rows and repeats none
+ok 44 - a receipt straddling a page boundary loses no rows and repeats none
+  ---
+  duration_ms: 0.5208
+  type: 'test'
+  ...
+# Subtest: create writes the ingredient and an audit entry
+ok 45 - create writes the ingredient and an audit entry
+  ---
+  duration_ms: 254.5685
+  type: 'test'
+  ...
+# Subtest: update writes before and after to the audit log
+ok 46 - update writes before and after to the audit log
+  ---
+  duration_ms: 32.0284
+  type: 'test'
+  ...
+# Subtest: deactivating hides an ingredient from the default list but keeps it fetchable
+ok 47 - deactivating hides an ingredient from the default list but keeps it fetchable
+  ---
+  duration_ms: 40.6008
+  type: 'test'
+  ...
+# Subtest: a duplicate name is refused with something an operator can act on
+ok 48 - a duplicate name is refused with something an operator can act on
+  ---
+  duration_ms: 25.4894
+  type: 'test'
+  ...
+# Subtest: search and the low-stock indicator read off real stock
+ok 49 - search and the low-stock indicator read off real stock
+  ---
+  duration_ms: 45.4892
+  type: 'test'
+  ...
+# Subtest: an ingredient with no movements yet lists at zero rather than vanishing
+ok 50 - an ingredient with no movements yet lists at zero rather than vanishing
+  ---
+  duration_ms: 7.6455
+  type: 'test'
+  ...
+# Subtest: counter may view but not mutate; kitchen may not even view
+ok 51 - counter may view but not mutate; kitchen may not even view
+  ---
+  duration_ms: 11.0599
+  type: 'test'
+  ...
+# Subtest: one tenant cannot see or edit another tenant's ingredients
+ok 52 - one tenant cannot see or edit another tenant's ingredients
+  ---
+  duration_ms: 27.8285
+  type: 'test'
+  ...
+# Subtest: an untouched ingredient may still have its unit type corrected
+ok 53 - an untouched ingredient may still have its unit type corrected
+  ---
+  duration_ms: 42.5015
+  type: 'test'
+  ...
+# Subtest: changing the unit type under real stock is refused, and says what uses it
+ok 54 - changing the unit type under real stock is refused, and says what uses it
+  ---
+  duration_ms: 27.1441
+  type: 'test'
+  ...
+# Subtest: everything else about an ingredient stays editable once it has stock
+ok 55 - everything else about an ingredient stays editable once it has stock
+  ---
+  duration_ms: 23.4781
+  type: 'test'
+  ...
+# Subtest: an unused production shelf keeps the measurement type of its producing recipe
+ok 56 - an unused production shelf keeps the measurement type of its producing recipe
+  ---
+  duration_ms: 60.607
+  type: 'test'
+  ...
+# Subtest: a multi-line receipt lands as one reference group and costs out correctly
+ok 57 - a multi-line receipt lands as one reference group and costs out correctly
+  ---
+  duration_ms: 211.2796
+  type: 'test'
+  ...
+# Subtest: retrying the same receipt returns its original group without adding stock or another audit entry
+ok 58 - retrying the same receipt returns its original group without adding stock or another audit entry
+  ---
+  duration_ms: 36.9267
+  type: 'test'
+  ...
+# Subtest: a receipt identity cannot be reused with changed lines, supplier or notes
+ok 59 - a receipt identity cannot be reused with changed lines, supplier or notes
+  ---
+  duration_ms: 41.6028
+  type: 'test'
+  ...
+# Subtest: concurrent retries of one receipt create one delivery
+ok 60 - concurrent retries of one receipt create one delivery
+  ---
+  duration_ms: 393.9867
+  type: 'test'
+  ...
+# Subtest: receipt identity is tenant scoped and overlarge quantities or prices refuse exact-storage loss
+ok 61 - receipt identity is tenant scoped and overlarge quantities or prices refuse exact-storage loss
+  ---
+  duration_ms: 87.5676
+  type: 'test'
+  ...
+# Subtest: a receipt with one bad line writes nothing at all
+ok 62 - a receipt with one bad line writes nothing at all
+  ---
+  duration_ms: 24.3734
+  type: 'test'
+  ...
+# Subtest: a second purchase moves the weighted average, per T2
+ok 63 - a second purchase moves the weighted average, per T2
+  ---
+  duration_ms: 36.198
+  type: 'test'
+  ...
+# Subtest: an adjustment changes quantity and leaves the average alone
+ok 64 - an adjustment changes quantity and leaves the average alone
+  ---
+  duration_ms: 59.2305
+  type: 'test'
+  ...
+# Subtest: wastage is its own movement type carrying its cause
+ok 65 - wastage is its own movement type carrying its cause
+  ---
+  duration_ms: 35.1378
+  type: 'test'
+  ...
+# Subtest: the taxonomy is enforced: no adjustment reason on wastage, and vice versa
+ok 66 - the taxonomy is enforced: no adjustment reason on wastage, and vice versa
+  ---
+  duration_ms: 5.9104
+  type: 'test'
+  ...
+# Subtest: a note is required when the reason is other
+ok 67 - a note is required when the reason is other
+  ---
+  duration_ms: 15.7077
+  type: 'test'
+  ...
+# Subtest: every movement operation writes an audit entry
+ok 68 - every movement operation writes an audit entry
+  ---
+  duration_ms: 43.9041
+  type: 'test'
+  ...
+# Subtest: the cache still matches a full ledger rebuild after mixed activity
+ok 69 - the cache still matches a full ledger rebuild after mixed activity
+  ---
+  duration_ms: 63.0728
+  type: 'test'
+  ...
+# Subtest: kitchen staff cannot record stock movements
+ok 70 - kitchen staff cannot record stock movements
+  ---
+  duration_ms: 5.3097
+  type: 'test'
+  ...
+# Subtest: the ledger refuses to be rewritten, even by the application role
+ok 71 - the ledger refuses to be rewritten, even by the application role
+  ---
+  duration_ms: 22.9745
+  type: 'test'
+  ...
+# Subtest: opening stock establishes a real value once and is excluded from new purchases and deliveries
+ok 72 - opening stock establishes a real value once and is excluded from new purchases and deliveries
+  ---
+  duration_ms: 477.3779
+  type: 'test'
+  ...
+# Subtest: valuing a positive unknown balance is quantity neutral and never rewrites earlier purchase or consumption history
+ok 73 - valuing a positive unknown balance is quantity neutral and never rewrites earlier purchase or consumption history
+  ---
+  duration_ms: 95.8077
+  type: 'test'
+  ...
+# Subtest: opening valuation refuses duplicate ingredients, changed quantities and replacement of a known price
+ok 74 - opening valuation refuses duplicate ingredients, changed quantities and replacement of a known price
+  ---
+  duration_ms: 58.7307
+  type: 'test'
+  ...
+# Subtest: counter and kitchen cannot establish or replace opening inventory values
+ok 75 - counter and kitchen cannot establish or replace opening inventory values
+  ---
+  duration_ms: 12.9096
+  type: 'test'
+  ...
+# Subtest: an order consumes exact materials once and snapshots price, tax and material cost
+ok 76 - an order consumes exact materials once and snapshots price, tax and material cost
+  ---
+  duration_ms: 565.4401
+  type: 'test'
+  ...
+# Subtest: unconfigured tax, stale price/tax quotes and unconfigured fulfillment refuse all writes
+ok 77 - unconfigured tax, stale price/tax quotes and unconfigured fulfillment refuse all writes
+  ---
+  duration_ms: 111.9403
+  type: 'test'
+  ...
+# Subtest: menu stock policies prevent manual production and later stocking from consuming made-to-order materials twice
+ok 78 - menu stock policies prevent manual production and later stocking from consuming made-to-order materials twice
+  ---
+  duration_ms: 102.1449
+  type: 'test'
+  ...
+# Subtest: concurrent retries return one order, one payment and one stock deduction
+ok 79 - concurrent retries return one order, one payment and one stock deduction
+  ---
+  duration_ms: 447.9405
+  type: 'test'
+  ...
+# Subtest: prepared goods consume their shelf instead of their raw ingredients, and before-preparation cancellation restores it once
+ok 80 - prepared goods consume their shelf instead of their raw ingredients, and before-preparation cancellation restores it once
+  ---
+  duration_ms: 300.3278
+  type: 'test'
+  ...
+# Subtest: after preparation starts cancellation retains materials, even after moving back to ordered
+ok 81 - after preparation starts cancellation retains materials, even after moving back to ordered
+  ---
+  duration_ms: 154.4165
+  type: 'test'
+  ...
+# Subtest: later ingredient activity prevents a misleading before-preparation stock restoration
+ok 82 - later ingredient activity prevents a misleading before-preparation stock restoration
+  ---
+  duration_ms: 124.8801
+  type: 'test'
+  ...
+# Subtest: unknown ingredient costs stay null while negative stock remains visible
+ok 83 - unknown ingredient costs stay null while negative stock remains visible
+  ---
+  duration_ms: 41.6612
+  type: 'test'
+  ...
+# Subtest: manual payments/refunds are role scoped, bounded and retry safe
+ok 84 - manual payments/refunds are role scoped, bounded and retry safe
+  ---
+  duration_ms: 112.4545
+  type: 'test'
+  ...
+# Subtest: tenant and kitchen guards protect private orders while the board omits prices and contact details
+ok 85 - tenant and kitchen guards protect private orders while the board omits prices and contact details
+  ---
+  duration_ms: 78.9562
+  type: 'test'
+  ...
+# Subtest: financial snapshots are append-only and database constraints reject mixed tax configuration
+ok 86 - financial snapshots are append-only and database constraints reject mixed tax configuration
+  ---
+  duration_ms: 81.3181
+  type: 'test'
+  ...
+# Subtest: order material valuation reads prices only after obtaining the ingredient lock
+ok 87 - order material valuation reads prices only after obtaining the ingredient lock
+  ---
+  duration_ms: 93.6879
+  type: 'test'
+  ...
+# Subtest: public tracking requires the correct tenant and opaque token and returns no private fields
+ok 88 - public tracking requires the correct tenant and opaque token and returns no private fields
+  ---
+  duration_ms: 80.3018
+  type: 'test'
+  ...
+# Subtest: sales reports retain historical costs, require owner/manager and separate payment dates from sale dates
+ok 89 - sales reports retain historical costs, require owner/manager and separate payment dates from sale dates
+  ---
+  duration_ms: 109.2749
+  type: 'test'
+  ...
+# Subtest: administrative reset revokes every target session, keeps other accounts and never audits credentials
+ok 90 - administrative reset revokes every target session, keeps other accounts and never audits credentials
+  ---
+  duration_ms: 636.3311
+  type: 'test'
+  ...
+# Subtest: password administration enforces rank and self guards before changing any account
+ok 91 - password administration enforces rank and self guards before changing any account
+  ---
+  duration_ms: 332.5429
+  type: 'test'
+  ...
+# Subtest: reset validates password bounds and target tenant before revoking sessions
+ok 92 - reset validates password bounds and target tenant before revoking sessions
+  ---
+  duration_ms: 228.4379
+  type: 'test'
+  ...
+# Subtest: administrative reset rechecks the acting user role and activation under the user locks
+ok 93 - administrative reset rechecks the acting user role and activation under the user locks
+  ---
+  duration_ms: 173.9768
+  type: 'test'
+  ...
+# Subtest: two owners can reset each other without taking opposite user locks
+ok 94 - two owners can reset each other without taking opposite user locks
+  ---
+  duration_ms: 319.4526
+  type: 'test'
+  ...
+# Subtest: all roles can change their own password only after proving the current credential
+ok 95 - all roles can change their own password only after proving the current credential
+  ---
+  duration_ms: 911.0292
+  type: 'test'
+  ...
+# Subtest: own-password changes reject inactive accounts and mismatched tenant identities
+ok 96 - own-password changes reject inactive accounts and mismatched tenant identities
+  ---
+  duration_ms: 23.0752
+  type: 'test'
+  ...
+# Subtest: login cannot create an old-password session after a concurrent password reset commits
+ok 97 - login cannot create an old-password session after a concurrent password reset commits
+  ---
+  duration_ms: 142.644
+  type: 'test'
+  ...
+# Subtest: manager reset rechecks a target promoted to owner while the operation was waiting
+ok 98 - manager reset rechecks a target promoted to owner while the operation was waiting
+  ---
+  duration_ms: 92.2967
+  type: 'test'
+  ...
+# Subtest: reversing the latest stocked batch restores its exact pre-batch quantity and weighted average
+ok 99 - reversing the latest stocked batch restores its exact pre-batch quantity and weighted average
+  ---
+  duration_ms: 534.7504
+  type: 'test'
+  ...
+# Subtest: reversed runs remain in report history but disappear from effective production and material usage
+ok 100 - reversed runs remain in report history but disappear from effective production and material usage
+  ---
+  duration_ms: 105.6027
+  type: 'test'
+  ...
+# Subtest: later activity on any affected ingredient refuses correction without appending an event
+ok 101 - later activity on any affected ingredient refuses correction without appending an event
+  ---
+  duration_ms: 188.1038
+  type: 'test'
+  ...
+# Subtest: an unrelated ingredient movement does not block a latest-only reversal
+ok 102 - an unrelated ingredient movement does not block a latest-only reversal
+  ---
+  duration_ms: 104.97
+  type: 'test'
+  ...
+# Subtest: concurrent retries reverse a production run exactly once and reject changed request details
+ok 103 - concurrent retries reverse a production run exactly once and reject changed request details
+  ---
+  duration_ms: 301.2625
+  type: 'test'
+  ...
+# Subtest: production reversal checks role, tenant and mandatory reason before any stock changes
+ok 104 - production reversal checks role, tenant and mandatory reason before any stock changes
+  ---
+  duration_ms: 178.5533
+  type: 'test'
+  ...
+# Subtest: the database refuses incomplete, mismatched and cross-tenant production reversals
+ok 105 - the database refuses incomplete, mismatched and cross-tenant production reversals
+  ---
+  duration_ms: 155.5546
+  type: 'test'
+  ...
+# Subtest: reversal waits for the ingredient writer before checking later activity
+ok 106 - reversal waits for the ingredient writer before checking later activity
+  ---
+  duration_ms: 212.5826
+  type: 'test'
+  ...
+# Subtest: disabling shelf output requires zero balance and no parent references, and reuses its shelf on re-enable
+ok 107 - disabling shelf output requires zero balance and no parent references, and reuses its shelf on re-enable
+  ---
+  duration_ms: 82.2148
+  type: 'test'
+  ...
+# Subtest: active made-to-order sales configuration refuses manual production before a second material deduction
+ok 108 - active made-to-order sales configuration refuses manual production before a second material deduction
+  ---
+  duration_ms: 21.652
+  type: 'test'
+  ...
+# Subtest: direct prepared-ingredient references and active stocked menu items also prevent disabling their shelf
+ok 109 - direct prepared-ingredient references and active stocked menu items also prevent disabling their shelf
+  ---
+  duration_ms: 39.535
+  type: 'test'
+  ...
+# Subtest: a batch arrives costed and folds into the store exactly as a delivery would
+ok 110 - a batch arrives costed and folds into the store exactly as a delivery would
+  ---
+  duration_ms: 421.5901
+  type: 'test'
+  ...
+# Subtest: a batch with no cost is refused by the database, not just the fold
+ok 111 - a batch with no cost is refused by the database, not just the fold
+  ---
+  duration_ms: 8.0678
+  type: 'test'
+  ...
+# Subtest: a batch cannot arrive in a negative quantity
+ok 112 - a batch cannot arrive in a negative quantity
+  ---
+  duration_ms: 6.2462
+  type: 'test'
+  ...
+# Subtest: consumption still may not carry a cost under the renamed check
+ok 113 - consumption still may not carry a cost under the renamed check
+  ---
+  duration_ms: 8.3851
+  type: 'test'
+  ...
+# Subtest: an ingredient whose only inflow was a batch HAS a cost basis
+ok 114 - an ingredient whose only inflow was a batch HAS a cost basis
+  ---
+  duration_ms: 21.6953
+  type: 'test'
+  ...
+# Subtest: a recipe may hold its output in its own ingredient but never another tenant's
+ok 115 - a recipe may hold its output in its own ingredient but never another tenant's
+  ---
+  duration_ms: 23.7185
+  type: 'test'
+  ...
+# Subtest: two live recipes cannot pour into one stock row
+ok 116 - two live recipes cannot pour into one stock row
+  ---
+  duration_ms: 10.569
+  type: 'test'
+  ...
+# Subtest: a made-to-order recipe holds nothing, and any number of them may exist
+ok 117 - a made-to-order recipe holds nothing, and any number of them may exist
+  ---
+  duration_ms: 8.3294
+  type: 'test'
+  ...
+# Subtest: a burnt batch is recorded at zero; nonsense is refused by name
+ok 118 - a burnt batch is recorded at zero; nonsense is refused by name
+  ---
+  duration_ms: 24.3487
+  type: 'test'
+  ...
+# Subtest: a run cannot name another tenant's recipe
+ok 119 - a run cannot name another tenant's recipe
+  ---
+  duration_ms: 13.0235
+  type: 'test'
+  ...
+# Subtest: the day a batch was made comes back as that day, whatever the server clock says
+ok 120 - the day a batch was made comes back as that day, whatever the server clock says
+  ---
+  duration_ms: 5.4896
+  type: 'test'
+  ...
+# Subtest: a run refuses to be rewritten, and the maintenance hatch still lets a tenant go
+ok 121 - a run refuses to be rewritten, and the maintenance hatch still lets a tenant go
+  ---
+  duration_ms: 32.1556
+  type: 'test'
+  ...
+# Subtest: stocking a recipe gives it a shelf in kilograms, once, with an audit entry
+ok 122 - stocking a recipe gives it a shelf in kilograms, once, with an audit entry
+  ---
+  duration_ms: 91.5399
+  type: 'test'
+  ...
+# Subtest: a recipe whose name an ingredient already has gets a clear refusal, and no link
+ok 123 - a recipe whose name an ingredient already has gets a clear refusal, and no link
+  ---
+  duration_ms: 51.3886
+  type: 'test'
+  ...
+# Subtest: M1 at the database: a dough batch draws its inputs and shelves 4.1 kg at 9492
+ok 124 - M1 at the database: a dough batch draws its inputs and shelves 4.1 kg at 9492
+  ---
+  duration_ms: 174.4214
+  type: 'test'
+  ...
+# Subtest: M3 at the database: rolls draw 2.16 kg of dough off the shelf, and no flour
+ok 125 - M3 at the database: rolls draw 2.16 kg of dough off the shelf, and no flour
+  ---
+  duration_ms: 211.2445
+  type: 'test'
+  ...
+# Subtest: a refused run writes nothing at all
+ok 126 - a refused run writes nothing at all
+  ---
+  duration_ms: 279.9483
+  type: 'test'
+  ...
+# Subtest: M5 at the database: an unpriced input to a made-to-order batch records at no known cost
+ok 127 - M5 at the database: an unpriced input to a made-to-order batch records at no known cost
+  ---
+  duration_ms: 139.3512
+  type: 'test'
+  ...
+# Subtest: M6 at the database: a stocked batch with an unpriced input is refused, and writes nothing
+ok 128 - M6 at the database: a stocked batch with an unpriced input is refused, and writes nothing
+  ---
+  duration_ms: 87.2504
+  type: 'test'
+  ...
+# Subtest: M4 at the database: a burnt batch draws its inputs and shelves nothing
+ok 129 - M4 at the database: a burnt batch draws its inputs and shelves nothing
+  ---
+  duration_ms: 110.9111
+  type: 'test'
+  ...
+# Subtest: a batch cannot be logged for tomorrow, or for a day that does not exist
+ok 130 - a batch cannot be logged for tomorrow, or for a day that does not exist
+  ---
+  duration_ms: 101.2193
+  type: 'test'
+  ...
+# Subtest: counter and kitchen may not log a batch, and counter may not stock a recipe
+ok 131 - counter and kitchen may not log a batch, and counter may not stock a recipe
+  ---
+  duration_ms: 70.2216
+  type: 'test'
+  ...
+# Subtest: a stocked recipe cannot change what it yields
+ok 132 - a stocked recipe cannot change what it yields
+  ---
+  duration_ms: 30.8074
+  type: 'test'
+  ...
+# Subtest: a batch is priced under its locks, so a delivery landing mid-run cannot put it out of ledger order
+ok 133 - a batch is priced under its locks, so a delivery landing mid-run cannot put it out of ledger order
+  ---
+  duration_ms: 381.5667
+  type: 'test'
+  ...
+# Subtest: a paid purchase mixed into unvalued opening stock remains uncosted by name
+ok 134 - a paid purchase mixed into unvalued opening stock remains uncosted by name
+  ---
+  duration_ms: 413.3913
+  type: 'test'
+  ...
+# Subtest: the lookup returns the ledger weighted average, as bigint
+ok 135 - the lookup returns the ledger weighted average, as bigint
+  ---
+  duration_ms: 3.7027
+  type: 'test'
+  ...
+# Subtest: an ingredient with no movements at all throws, naming it
+ok 136 - an ingredient with no movements at all throws, naming it
+  ---
+  duration_ms: 8.3979
+  type: 'test'
+  ...
+# Subtest: an adjustment-only ingredient throws, even though it HAS a stock row
+ok 137 - an adjustment-only ingredient throws, even though it HAS a stock row
+  ---
+  duration_ms: 19.307
+  type: 'test'
+  ...
+# Subtest: a purchase at nil value has a basis, and the basis is zero
+ok 138 - a purchase at nil value has a basis, and the basis is zero
+  ---
+  duration_ms: 13.6268
+  type: 'test'
+  ...
+# Subtest: stock counted down to zero keeps its basis
+ok 139 - stock counted down to zero keeps its basis
+  ---
+  duration_ms: 31.6473
+  type: 'test'
+  ...
+# Subtest: P3 and P7 cost end to end from real purchase history
+ok 140 - P3 and P7 cost end to end from real purchase history
+  ---
+  duration_ms: 282.8019
+  type: 'test'
+  ...
+# Subtest: an uncosted ingredient inside a recipe throws, naming it and the recipe path
+ok 141 - an uncosted ingredient inside a recipe throws, naming it and the recipe path
+  ---
+  duration_ms: 54.5297
+  type: 'test'
+  ...
+# Subtest: P14 the loader excludes soft-deleted lines, and the cost is unchanged by one
+ok 142 - P14 the loader excludes soft-deleted lines, and the cost is unchanged by one
+  ---
+  duration_ms: 16.8248
+  type: 'test'
+  ...
+# Subtest: P19b saving a line whose entry unit disagrees with its source is rejected
+ok 143 - P19b saving a line whose entry unit disagrees with its source is rejected
+  ---
+  duration_ms: 6.6731
+  type: 'test'
+  ...
+# Subtest: P17 saving an edit that closes a cycle is rejected, and nothing is written
+ok 144 - P17 saving an edit that closes a cycle is rejected, and nothing is written
+  ---
+  duration_ms: 16.2357
+  type: 'test'
+  ...
+# Subtest: P19a saving past the depth limit is rejected
+ok 145 - P19a saving past the depth limit is rejected
+  ---
+  duration_ms: 81.1511
+  type: 'test'
+  ...
+# Subtest: kitchen staff can neither read costs nor save recipes
+ok 146 - kitchen staff can neither read costs nor save recipes
+  ---
+  duration_ms: 0.705
+  type: 'test'
+  ...
+# Subtest: a line with no quantity is refused, and the message names the line
+ok 147 - a line with no quantity is refused, and the message names the line
+  ---
+  duration_ms: 7.3019
+  type: 'test'
+  ...
+# Subtest: wastage outside 0-100% is refused before the database has to catch it
+ok 148 - wastage outside 0-100% is refused before the database has to catch it
+  ---
+  duration_ms: 6.8041
+  type: 'test'
+  ...
+# Subtest: a recipe name that is already taken is refused in words, not in SQL
+ok 149 - a recipe name that is already taken is refused in words, not in SQL
+  ---
+  duration_ms: 22.8268
+  type: 'test'
+  ...
+# Subtest: changing what a recipe yields is refused while another recipe draws on it
+ok 150 - changing what a recipe yields is refused while another recipe draws on it
+  ---
+  duration_ms: 20.6672
+  type: 'test'
+  ...
+# Subtest: getRecipeForEdit returns what was stored, exactly
+ok 151 - getRecipeForEdit returns what was stored, exactly
+  ---
+  duration_ms: 9.8696
+  type: 'test'
+  ...
+# Subtest: getRecipeForEdit refuses kitchen staff and returns null for a stranger
+ok 152 - getRecipeForEdit refuses kitchen staff and returns null for a stranger
+  ---
+  duration_ms: 4.0301
+  type: 'test'
+  ...
+# Subtest: the line picker offers other recipes, never the one being edited
+ok 153 - the line picker offers other recipes, never the one being edited
+  ---
+  duration_ms: 5.0165
+  type: 'test'
+  ...
+# Subtest: a deactivated ingredient stays available to the recipe already using it
+ok 154 - a deactivated ingredient stays available to the recipe already using it
+  ---
+  duration_ms: 23.8795
+  type: 'test'
+  ...
+# Subtest: a menu item is created, then edited, and comes back as bigint
+ok 155 - a menu item is created, then edited, and comes back as bigint
+  ---
+  duration_ms: 29.5528
+  type: 'test'
+  ...
+# Subtest: a menu item priced at nothing is legal; the rest is not
+ok 156 - a menu item priced at nothing is legal; the rest is not
+  ---
+  duration_ms: 11.3435
+  type: 'test'
+  ...
+# Subtest: a recipe yield unit cannot reinterpret active or inactive saved menu portions
+ok 157 - a recipe yield unit cannot reinterpret active or inactive saved menu portions
+  ---
+  duration_ms: 61.5202
+  type: 'test'
+  ...
+# Subtest: a stale serving form cannot save quantities in a recipe unit that changed
+ok 158 - a stale serving form cannot save quantities in a recipe unit that changed
+  ---
+  duration_ms: 31.0647
+  type: 'test'
+  ...
+# Subtest: a simultaneous menu save and yield-unit change cannot both reinterpret a portion
+ok 159 - a simultaneous menu save and yield-unit change cannot both reinterpret a portion
+  ---
+  duration_ms: 36.5562
+  type: 'test'
+  ...
+# Subtest: a menu edit cannot claim the unit of a different recipe
+ok 160 - a menu edit cannot claim the unit of a different recipe
+  ---
+  duration_ms: 13.9416
+  type: 'test'
+  ...
+# Subtest: a menu item name that is already taken is refused in words
+ok 161 - a menu item name that is already taken is refused in words
+  ---
+  duration_ms: 12.5178
+  type: 'test'
+  ...
+# Subtest: two simultaneous saves cannot combine into a cycle
+ok 162 - two simultaneous saves cannot combine into a cycle
+  ---
+  duration_ms: 42.91
+  type: 'test'
+  ...
+# Subtest: the joined graph retains recipes with only deleted lines and excludes other tenants
+ok 163 - the joined graph retains recipes with only deleted lines and excludes other tenants
+  ---
+  duration_ms: 14.6562
+  type: 'test'
+  ...
+# Subtest: hourly-rate loading preserves missing rates, explicit zero and permission checks
+ok 164 - hourly-rate loading preserves missing rates, explicit zero and permission checks
+  ---
+  duration_ms: 43.6867
+  type: 'test'
+  ...
+# Subtest: recipe list costs stay qualified until every component time and both rates are known
+ok 165 - recipe list costs stay qualified until every component time and both rates are known
+  ---
+  duration_ms: 78.8914
+  type: 'test'
+  ...
+# Subtest: a second butter delivery at a new price recosts the dough
+ok 166 - a second butter delivery at a new price recosts the dough
+  ---
+  duration_ms: 14.2841
+  type: 'test'
+  ...
+# Subtest: every seed price divides exactly into millipaise per base unit
+ok 167 - every seed price divides exactly into millipaise per base unit
+  ---
+  duration_ms: 1.7073
+  type: 'test'
+  ...
+# Subtest: millipaise actually buys the precision it exists for
+ok 168 - millipaise actually buys the precision it exists for
+  ---
+  duration_ms: 0.5583
+  type: 'test'
+  ...
+# Subtest: seed data satisfies the schema check constraints
+ok 169 - seed data satisfies the schema check constraints
+  ---
+  duration_ms: 0.3634
+  type: 'test'
+  ...
+# Subtest: ingredient names are unique case-insensitively
+ok 170 - ingredient names are unique case-insensitively
+  ---
+  duration_ms: 0.4881
+  type: 'test'
+  ...
+# {
+#   severity_local: 'NOTICE',
+#   severity: 'NOTICE',
+#   code: '00000',
+#   message: 'drop cascades to 3 other objects',
+#   detail: 'drop cascades to type migration_probe_f03ba2844554424ba3a2a5fbe78f042f.movement_type\\n' +
+#     'drop cascades to table migration_probe_f03ba2844554424ba3a2a5fbe78f042f.ingredient_stock\\n' +
+#     'drop cascades to table migration_probe_f03ba2844554424ba3a2a5fbe78f042f.stock_movements',
+#   file: 'dependency.c',
+#   line: '1171',
+#   routine: 'reportDependentObjects'
+# }
+# Subtest: unknown-value backfill accepts a valued-inflow enum added in its transaction
+ok 171 - unknown-value backfill accepts a valued-inflow enum added in its transaction
+  ---
+  duration_ms: 159.1231
+  type: 'test'
+  ...
+# Subtest: unknown-value migration backfills a previously diluted cache and preserves real zero and its watermark
+ok 172 - unknown-value migration backfills a previously diluted cache and preserves real zero and its watermark
+  ---
+  duration_ms: 92.0151
+  type: 'test'
+  ...
+# Subtest: unknown opening value survives valued inflows and rebuilds without becoming free
+ok 173 - unknown opening value survives valued inflows and rebuilds without becoming free
+  ---
+  duration_ms: 57.1666
+  type: 'test'
+  ...
+# Subtest: T11 - the cached stock equals a full rebuild from the ledger
+ok 174 - T11 - the cached stock equals a full rebuild from the ledger
+  ---
+  duration_ms: 90.5711
+  type: 'test'
+  ...
+# Subtest: T12 - a multi-line receipt with one bad line rolls back entirely
+ok 175 - T12 - a multi-line receipt with one bad line rolls back entirely
+  ---
+  duration_ms: 32.9336
+  type: 'test'
+  ...
+# Subtest: two receipts for one ingredient at the same moment cannot lose a movement
+ok 176 - two receipts for one ingredient at the same moment cannot lose a movement
+  ---
+  duration_ms: 373.2472
+  type: 'test'
+  ...
+# Subtest: concurrent receipts across many ingredients still agree with the ledger
+ok 177 - concurrent receipts across many ingredients still agree with the ledger
+  ---
+  duration_ms: 54.9698
+  type: 'test'
+  ...
+# Subtest: the incremental fold and a full rebuild stay identical over many movements
+ok 178 - the incremental fold and a full rebuild stay identical over many movements
+  ---
+  duration_ms: 295.9746
+  type: 'test'
+  ...
+# Subtest: recalculating with nothing new to fold changes nothing
+ok 179 - recalculating with nothing new to fold changes nothing
+  ---
+  duration_ms: 29.2157
+  type: 'test'
+  ...
+# Subtest: session tokens are long and never repeat
+ok 180 - session tokens are long and never repeat
+  ---
+  duration_ms: 4.5331
+  type: 'test'
+  ...
+# Subtest: a tampered token cannot hash to the stored value
+ok 181 - a tampered token cannot hash to the stored value
+  ---
+  duration_ms: 1.5041
+  type: 'test'
+  ...
+# Subtest: token hash comparison is length-safe
+ok 182 - token hash comparison is length-safe
+  ---
+  duration_ms: 0.4565
+  type: 'test'
+  ...
+# Subtest: expiry is enforced on the boundary, not after it
+ok 183 - expiry is enforced on the boundary, not after it
+  ---
+  duration_ms: 0.4427
+  type: 'test'
+  ...
+# Subtest: a counter user is blocked from user management
+ok 184 - a counter user is blocked from user management
+  ---
+  duration_ms: 1.0448
+  type: 'test'
+  ...
+# Subtest: a user cannot deactivate themselves or change their own role
+ok 185 - a user cannot deactivate themselves or change their own role
+  ---
+  duration_ms: 0.6451
+  type: 'test'
+  ...
+# Subtest: only an owner may grant the owner role
+ok 186 - only an owner may grant the owner role
+  ---
+  duration_ms: 0.4585
+  type: 'test'
+  ...
+# Subtest: P1 single ingredient, no wastage
+ok 187 - P1 single ingredient, no wastage
+  ---
+  duration_ms: 3.4814
+  type: 'test'
+  ...
+# Subtest: P2 several ingredients, exact division
+ok 188 - P2 several ingredients, exact division
+  ---
+  duration_ms: 0.733
+  type: 'test'
+  ...
+# Subtest: P3 non-terminating quotient rounds half-up to 13622
+ok 189 - P3 non-terminating quotient rounds half-up to 13622
+  ---
+  duration_ms: 0.3264
+  type: 'test'
+  ...
+# Subtest: P4 an exact .5 tie goes half-UP, not half-even
+ok 190 - P4 an exact .5 tie goes half-UP, not half-even
+  ---
+  duration_ms: 0.5814
+  type: 'test'
+  ...
+# Subtest: P5 wastage multiplies quantity and is applied exactly once
+ok 191 - P5 wastage multiplies quantity and is applied exactly once
+  ---
+  duration_ms: 0.3418
+  type: 'test'
+  ...
+# Subtest: P6 wastage on some lines only
+ok 192 - P6 wastage on some lines only
+  ---
+  duration_ms: 0.2888
+  type: 'test'
+  ...
+# Subtest: P7 a parent consumes the ROUNDED sub-recipe rate
+ok 193 - P7 a parent consumes the ROUNDED sub-recipe rate
+  ---
+  duration_ms: 0.3855
+  type: 'test'
+  ...
+# Subtest: P8 wastage on a sub-recipe line, fractional intermediate not rounded early
+ok 194 - P8 wastage on a sub-recipe line, fractional intermediate not rounded early
+  ---
+  duration_ms: 0.3244
+  type: 'test'
+  ...
+# Subtest: P9 two levels of nesting, wastage at both
+ok 195 - P9 two levels of nesting, wastage at both
+  ---
+  duration_ms: 0.321
+  type: 'test'
+  ...
+# Subtest: P10 portion cost, margin and percentages
+ok 196 - P10 portion cost, margin and percentages
+  ---
+  duration_ms: 0.5329
+  type: 'test'
+  ...
+# Subtest: P11 a partial portion of a batch
+ok 197 - P11 a partial portion of a batch
+  ---
+  duration_ms: 0.2097
+  type: 'test'
+  ...
+# Subtest: P12 no purchase history throws and names the ingredient; a zero-cost purchase does not
+ok 198 - P12 no purchase history throws and names the ingredient; a zero-cost purchase does not
+  ---
+  duration_ms: 0.9454
+  type: 'test'
+  ...
+# Subtest: P13 the throw propagates from three levels down, naming the ingredient and the path
+ok 199 - P13 the throw propagates from three levels down, naming the ingredient and the path
+  ---
+  duration_ms: 0.5368
+  type: 'test'
+  ...
+# Subtest: P13b every uncosted ingredient is named, not just the first one found
+ok 200 - P13b every uncosted ingredient is named, not just the first one found
+  ---
+  duration_ms: 0.2834
+  type: 'test'
+  ...
+# Subtest: P15 a what-if override recosts without writing anything
+ok 201 - P15 a what-if override recosts without writing anything
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: P16 costing is deterministic, and the catalogue agrees with the individuals
+ok 202 - P16 costing is deterministic, and the catalogue agrees with the individuals
+  ---
+  duration_ms: 0.2912
+  type: 'test'
+  ...
+# Subtest: P17 a two-recipe cycle is rejected
+ok 203 - P17 a two-recipe cycle is rejected
+  ---
+  duration_ms: 0.4098
+  type: 'test'
+  ...
+# Subtest: P18 a longer cycle is rejected, and names the loop
+ok 204 - P18 a longer cycle is rejected, and names the loop
+  ---
+  duration_ms: 0.2322
+  type: 'test'
+  ...
+# Subtest: P19a depth beyond the limit is rejected
+ok 205 - P19a depth beyond the limit is rejected
+  ---
+  duration_ms: 0.3877
+  type: 'test'
+  ...
+# Subtest: P19b a weight-yielding recipe consumed by a line expecting volume is rejected
+ok 206 - P19b a weight-yielding recipe consumed by a line expecting volume is rejected
+  ---
+  duration_ms: 0.2111
+  type: 'test'
+  ...
+# Subtest: P20 the breakdown itemises the same arithmetic, and its column adds up
+ok 207 - P20 the breakdown itemises the same arithmetic, and its column adds up
+  ---
+  duration_ms: 0.8415
+  type: 'test'
+  ...
+# Subtest: P21 wastage shows as an effective quantity without being rounded into the sum
+ok 208 - P21 wastage shows as an effective quantity without being rounded into the sum
+  ---
+  duration_ms: 0.2075
+  type: 'test'
+  ...
+# Subtest: P22 a rate computed over a missing ingredient is never cached
+ok 209 - P22 a rate computed over a missing ingredient is never cached
+  ---
+  duration_ms: 0.388
+  type: 'test'
+  ...
+# Subtest: P23 an hourly rate becomes a batch cost, rounded once
+ok 210 - P23 an hourly rate becomes a batch cost, rounded once
+  ---
+  duration_ms: 0.144
+  type: 'test'
+  ...
+# Subtest: P24 null is not zero: an untimed batch, or no rates, carries no overhead
+ok 211 - P24 null is not zero: an untimed batch, or no rates, carries no overhead
+  ---
+  duration_ms: 0.1412
+  type: 'test'
+  ...
+# Subtest: P25 a timed batch carries its labour into its own rate
+ok 212 - P25 a timed batch carries its labour into its own rate
+  ---
+  duration_ms: 0.1709
+  type: 'test'
+  ...
+# Subtest: P26 a sub-recipe carries its labour upward, in proportion to what is used
+ok 213 - P26 a sub-recipe carries its labour upward, in proportion to what is used
+  ---
+  duration_ms: 0.4356
+  type: 'test'
+  ...
+# Subtest: P27 the total is what a portion is measured against
+ok 214 - P27 the total is what a portion is measured against
+  ---
+  duration_ms: 0.1905
+  type: 'test'
+  ...
+# Subtest: P28 an absent hourly rate stays unknown instead of being charged as zero
+ok 215 - P28 an absent hourly rate stays unknown instead of being charged as zero
+  ---
+  duration_ms: 0.2025
+  type: 'test'
+  ...
+# Subtest: P29 untimed descendants remain named on a timed parent, including shared descendants
+ok 216 - P29 untimed descendants remain named on a timed parent, including shared descendants
+  ---
+  duration_ms: 1.3363
+  type: 'test'
+  ...
+# Subtest: P30 explicit zero hourly rates are complete when every component has been timed
+ok 217 - P30 explicit zero hourly rates are complete when every component has been timed
+  ---
+  duration_ms: 0.2108
+  type: 'test'
+  ...
+# Subtest: daily production sums saved quantities and keeps unknown cost unknown
+ok 218 - daily production sums saved quantities and keeps unknown cost unknown
+  ---
+  duration_ms: 6.5417
+  type: 'test'
+  ...
+# Subtest: historic yield types remain separate even when the recipe ID is the same
+ok 219 - historic yield types remain separate even when the recipe ID is the same
+  ---
+  duration_ms: 22.0762
+  type: 'test'
+  ...
+# Subtest: daily sums stay exact beyond the safe JS number range
+ok 220 - daily sums stay exact beyond the safe JS number range
+  ---
+  duration_ms: 0.4442
+  type: 'test'
+  ...
+# Subtest: receipt summaries use money paid, preserve a real zero and exclude wastage
+ok 221 - receipt summaries use money paid, preserve a real zero and exclude wastage
+  ---
+  duration_ms: 0.6026
+  type: 'test'
+  ...
+# Subtest: yield variance formats short, excess and zero-output batches without floats
+ok 222 - yield variance formats short, excess and zero-output batches without floats
+  ---
+  duration_ms: 0.6214
+  type: 'test'
+  ...
+# Subtest: effective production summaries exclude reversed batches without losing their recorded history
+ok 223 - effective production summaries exclude reversed batches without losing their recorded history
+  ---
+  duration_ms: 1.3368
+  type: 'test'
+  ...
+# Subtest: a complete production environment passes
+ok 224 - a complete production environment passes
+  ---
+  duration_ms: 3.0683
+  type: 'test'
+  ...
+# Subtest: every missing variable is named at once, not one per restart
+ok 225 - every missing variable is named at once, not one per restart
+  ---
+  duration_ms: 1.2793
+  type: 'test'
+  ...
+# Subtest: runtime needs no seed password, including outside development
+ok 226 - runtime needs no seed password, including outside development
+  ---
+  duration_ms: 0.4122
+  type: 'test'
+  ...
+# Subtest: a non-postgres DATABASE_URL is rejected
+ok 227 - a non-postgres DATABASE_URL is rejected
+  ---
+  duration_ms: 0.414
+  type: 'test'
+  ...
+# Subtest: managed hosting loopback URLs fail at startup; native local production is supported
+ok 228 - managed hosting loopback URLs fail at startup; native local production is supported
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: production migrations require separate credentials, with a development fallback
+ok 229 - production migrations require separate credentials, with a development fallback
+  ---
+  duration_ms: 2.0967
+  type: 'test'
+  ...
+# Subtest: invalid URLs fail without exposing credentials
+ok 230 - invalid URLs fail without exposing credentials
+  ---
+  duration_ms: 0.8446
+  type: 'test'
+  ...
+# Subtest: both Supabase transaction poolers fail before opening a connection
+ok 231 - both Supabase transaction poolers fail before opening a connection
+  ---
+  duration_ms: 1.0216
+  type: 'test'
+  ...
+# Subtest: production Supabase runtime cannot use admin credentials
+ok 232 - production Supabase runtime cannot use admin credentials
+  ---
+  duration_ms: 0.3537
+  type: 'test'
+  ...
+# Subtest: Supabase TLS verifies certificates even when the URL requests require mode
+ok 233 - Supabase TLS verifies certificates even when the URL requests require mode
+  ---
+  duration_ms: 0.9111
+  type: 'test'
+  ...
+# Subtest: pool size is bounded and defaults to five
+ok 234 - pool size is bounded and defaults to five
+  ---
+  duration_ms: 0.4802
+  type: 'test'
+  ...
+# Subtest: whitespace is not a value
+ok 235 - whitespace is not a value
+  ---
+  duration_ms: 0.175
+  type: 'test'
+  ...
+# Subtest: the failure message names what to fix and where to look
+ok 236 - the failure message names what to fix and where to look
+  ---
+  duration_ms: 0.3055
+  type: 'test'
+  ...
+# Subtest: indexed keys become rows, in the order the operator sees them
+ok 237 - indexed keys become rows, in the order the operator sees them
+  ---
+  duration_ms: 2.8805
+  type: 'test'
+  ...
+# Subtest: a row index is never used as a length
+ok 238 - a row index is never used as a length
+  ---
+  duration_ms: 0.5134
+  type: 'test'
+  ...
+# Subtest: an index too large to be exact is dropped rather than merged
+ok 239 - an index too large to be exact is dropped rather than merged
+  ---
+  duration_ms: 0.2936
+  type: 'test'
+  ...
+# Subtest: keys that are not this field are left alone
+ok 240 - keys that are not this field are left alone
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: a blank row is unused; a half-filled one is not
+ok 241 - a blank row is unused; a half-filled one is not
+  ---
+  duration_ms: 0.2936
+  type: 'test'
+  ...
+# Subtest: an absent field counts as blank, not as filled
+ok 242 - an absent field counts as blank, not as filled
+  ---
+  duration_ms: 0.2623
+  type: 'test'
+  ...
+# Subtest: a pack size that has not moved raises nothing
+ok 243 - a pack size that has not moved raises nothing
+  ---
+  duration_ms: 0.2101
+  type: 'test'
+  ...
+# Subtest: a pack size changed under an open form is refused by name
+ok 244 - a pack size changed under an open form is refused by name
+  ---
+  duration_ms: 0.1867
+  type: 'test'
+  ...
+# Subtest: only supported language cookies are accepted, with English as the fallback
+ok 245 - only supported language cookies are accepted, with English as the fallback
+  ---
+  duration_ms: 1.7155
+  type: 'test'
+  ...
+# Subtest: Hindi and Marathi translators remain independent and preserve saved data
+ok 246 - Hindi and Marathi translators remain independent and preserve saved data
+  ---
+  duration_ms: 6.8836
+  type: 'test'
+  ...
+# Subtest: every catalogue entry has both translations and valid interpolation placeholders
+ok 247 - every catalogue entry has both translations and valid interpolation placeholders
+  ---
+  duration_ms: 7.1311
+  type: 'test'
+  ...
+# Subtest: every statically translated UI key and selectable metric label has both languages
+ok 248 - every statically translated UI key and selectable metric label has both languages
+  ---
+  duration_ms: 665.4323
+  type: 'test'
+  ...
+# Subtest: cost and unit errors retain the input names while translating their instructions
+ok 249 - cost and unit errors retain the input names while translating their instructions
+  ---
+  duration_ms: 1.1389
+  type: 'test'
+  ...
+# Subtest: production refusals keep recipe and missing ingredient names in both languages
+ok 250 - production refusals keep recipe and missing ingredient names in both languages
+  ---
+  duration_ms: 2.3866
+  type: 'test'
+  ...
+# Subtest: unknown validation details have a localized fallback, without changing English diagnostics
+ok 251 - unknown validation details have a localized fallback, without changing English diagnostics
+  ---
+  duration_ms: 0.9914
+  type: 'test'
+  ...
+# Subtest: rendered success messages translate roles but preserve the staff member name
+ok 252 - rendered success messages translate roles but preserve the staff member name
+  ---
+  duration_ms: 0.3893
+  type: 'test'
+  ...
+# Subtest: off-site backup configuration refuses unset destinations, private keys and ambiguous recipients without exposing values
+ok 253 - off-site backup configuration refuses unset destinations, private keys and ambiguous recipients without exposing values
+  ---
+  duration_ms: 4.9418
+  type: 'test'
+  ...
+# Subtest: only verified, recipient-encrypted bundles reach the fixed off-site prefix and plaintext temporaries are removed
+ok 254 - only verified, recipient-encrypted bundles reach the fixed off-site prefix and plaintext temporaries are removed
+  ---
+  duration_ms: 396.3712
+  type: 'test'
+  ...
+# Subtest: backup corruption, unrelated files, wrong recipients, private key packets and old PostgreSQL clients prevent uploads
+ok 255 - backup corruption, unrelated files, wrong recipients, private key packets and old PostgreSQL clients prevent uploads
+  ---
+  duration_ms: 1063.2885
+  type: 'test'
+  ...
+# Subtest: plaintext output is refused even when a broken encryption command claims success
+ok 256 - plaintext output is refused even when a broken encryption command claims success
+  ---
+  duration_ms: 194.5165
+  type: 'test'
+  ...
+# Subtest: an unacknowledged upload fails visibly and still removes every temporary plaintext file
+ok 257 - an unacknowledged upload fails visibly and still removes every temporary plaintext file
+  ---
+  duration_ms: 83.6285
+  type: 'test'
+  ...
+# Subtest: the encryption-output guard accepts public-key protected packets and rejects plaintext or unprotected payloads
+ok 258 - the encryption-output guard accepts public-key protected packets and rejects plaintext or unprotected payloads
+  ---
+  duration_ms: 1.0079
+  type: 'test'
+  ...
+# Subtest: the public-repository backup workflow stays opt-in, main-only and free of published artifacts
+ok 259 - the public-repository backup workflow stays opt-in, main-only and free of published artifacts
+  ---
+  duration_ms: 6.6027
+  type: 'test'
+  ...
+# Subtest: order form preserves integer price/tax claims and accepts only bounded whole item counts
+ok 260 - order form preserves integer price/tax claims and accepts only bounded whole item counts
+  ---
+  duration_ms: 11.3417
+  type: 'test'
+  ...
+# Subtest: delivery and received external-payment claims require their operating details
+ok 261 - delivery and received external-payment claims require their operating details
+  ---
+  duration_ms: 1.3712
+  type: 'test'
+  ...
+# Subtest: cart parsing ignores empty spare lines without dropping half-filled items or using hostile array lengths
+ok 262 - cart parsing ignores empty spare lines without dropping half-filled items or using hostile array lengths
+  ---
+  duration_ms: 1.2101
+  type: 'test'
+  ...
+# Subtest: cancellation requires a reason and status forms retain the state the operator saw
+ok 263 - cancellation requires a reason and status forms retain the state the operator saw
+  ---
+  duration_ms: 2.6317
+  type: 'test'
+  ...
+# Subtest: order taxes use exact paise, inclusive prices decompose correctly, and ties round half-up once
+ok 264 - order taxes use exact paise, inclusive prices decompose correctly, and ties round half-up once
+  ---
+  duration_ms: 3.1689
+  type: 'test'
+  ...
+# Subtest: made-to-order portions keep the exact recipe fraction instead of rounding an intermediate batch count
+ok 265 - made-to-order portions keep the exact recipe fraction instead of rounding an intermediate batch count
+  ---
+  duration_ms: 0.7588
+  type: 'test'
+  ...
+# Subtest: orders consume prepared sub-recipes once and refuse unset stock modes or sub-resolution portions
+ok 266 - orders consume prepared sub-recipes once and refuse unset stock modes or sub-resolution portions
+  ---
+  duration_ms: 0.9267
+  type: 'test'
+  ...
+# Subtest: production and order materials share one final valuation and allocated rows add to the snapshot
+ok 267 - production and order materials share one final valuation and allocated rows add to the snapshot
+  ---
+  duration_ms: 1.1743
+  type: 'test'
+  ...
+# Subtest: order transitions enforce the pipeline, delivery-only states and reasons for backwards/cancel actions
+ok 268 - order transitions enforce the pipeline, delivery-only states and reasons for backwards/cancel actions
+  ---
+  duration_ms: 0.761
+  type: 'test'
+  ...
+# Subtest: payment summaries distinguish partial settlement/refund, preserve free orders, and refuse impossible balances
+ok 269 - payment summaries distinguish partial settlement/refund, preserve free orders, and refuse impossible balances
+  ---
+  duration_ms: 0.681
+  type: 'test'
+  ...
+# Subtest: new passwords are bounded passphrases and meaningful spaces are preserved
+ok 270 - new passwords are bounded passphrases and meaningful spaces are preserved
+  ---
+  duration_ms: 2.3065
+  type: 'test'
+  ...
+# Subtest: both password administration forms require exact confirmation
+ok 271 - both password administration forms require exact confirmation
+  ---
+  duration_ms: 3.3196
+  type: 'test'
+  ...
+# Subtest: production entry converts fractional batches and metric output exactly
+ok 272 - production entry converts fractional batches and metric output exactly
+  ---
+  duration_ms: 58.1522
+  type: 'test'
+  ...
+# Subtest: production form rejects future/invalid days, unit mismatches and overprecision
+ok 273 - production form rejects future/invalid days, unit mismatches and overprecision
+  ---
+  duration_ms: 4.6828
+  type: 'test'
+  ...
+# Subtest: production correction requires request identity, original run and a nonempty bounded reason
+ok 274 - production correction requires request identity, original run and a nonempty bounded reason
+  ---
+  duration_ms: 4.0034
+  type: 'test'
+  ...
+# Subtest: disabled future output cannot appear stocked in the client production planner
+ok 275 - disabled future output cannot appear stocked in the client production planner
+  ---
+  duration_ms: 0.5194
+  type: 'test'
+  ...
+# Subtest: M1 - one batch of dough: what it drew, what it cost, what went on the shelf
+ok 276 - M1 - one batch of dough: what it drew, what it cost, what went on the shelf
+  ---
+  duration_ms: 3.8472
+  type: 'test'
+  ...
+# Subtest: M2 - one and a half batches: a half rounds the MAGNITUDE up, and the sign comes after
+ok 277 - M2 - one and a half batches: a half rounds the MAGNITUDE up, and the sign comes after
+  ---
+  duration_ms: 4.16
+  type: 'test'
+  ...
+# Subtest: M3 - rolls draw on the dough in the fridge, not on flour
+ok 278 - M3 - rolls draw on the dough in the fridge, not on flour
+  ---
+  duration_ms: 0.9555
+  type: 'test'
+  ...
+# Subtest: M4 - a burnt batch puts nothing on the shelf, and still costs what it used
+ok 279 - M4 - a burnt batch puts nothing on the shelf, and still costs what it used
+  ---
+  duration_ms: 0.454
+  type: 'test'
+  ...
+# Subtest: M5 - a made-to-order batch with an unpriced input records, costed at nothing KNOWN
+ok 280 - M5 - a made-to-order batch with an unpriced input records, costed at nothing KNOWN
+  ---
+  duration_ms: 0.7351
+  type: 'test'
+  ...
+# Subtest: M6 - a stocked batch with unpriced inputs is refused, naming every one
+ok 281 - M6 - a stocked batch with unpriced inputs is refused, naming every one
+  ---
+  duration_ms: 1.3316
+  type: 'test'
+  ...
+# Subtest: M7 - drawing on a sub-recipe that is not held in stock is refused by name
+ok 282 - M7 - drawing on a sub-recipe that is not held in stock is refused by name
+  ---
+  duration_ms: 0.7101
+  type: 'test'
+  ...
+# Subtest: M8 - logging an unstocked recipe that other recipes draw on is refused
+ok 283 - M8 - logging an unstocked recipe that other recipes draw on is refused
+  ---
+  duration_ms: 0.4549
+  type: 'test'
+  ...
+# Subtest: M9 - an issued quantity rounds ONCE, not once per factor
+ok 284 - M9 - an issued quantity rounds ONCE, not once per factor
+  ---
+  duration_ms: 10.498
+  type: 'test'
+  ...
+# Subtest: a fractional expected yield rounds half-up, once
+ok 285 - a fractional expected yield rounds half-up, once
+  ---
+  duration_ms: 0.6286
+  type: 'test'
+  ...
+# Subtest: a run is refused before it can write anything nonsensical
+ok 286 - a run is refused before it can write anything nonsensical
+  ---
+  duration_ms: 1.7429
+  type: 'test'
+  ...
+# Subtest: a line pointing at a deleted sub-recipe is refused by name, not skipped
+ok 287 - a line pointing at a deleted sub-recipe is refused by name, not skipped
+  ---
+  duration_ms: 0.6276
+  type: 'test'
+  ...
+# Subtest: M4b - a burnt STOCKED batch with an unpriced input still records
+ok 288 - M4b - a burnt STOCKED batch with an unpriced input still records
+  ---
+  duration_ms: 0.5397
+  type: 'test'
+  ...
+# Subtest: M10 - a batch is costed on what the LEDGER says left the store, not the exact fraction
+ok 289 - M10 - a batch is costed on what the LEDGER says left the store, not the exact fraction
+  ---
+  duration_ms: 0.3014
+  type: 'test'
+  ...
+# Subtest: a batch with a sub-resolution ingredient draw refuses by recipe and line before reaching the ledger
+ok 290 - a batch with a sub-resolution ingredient draw refuses by recipe and line before reaching the ledger
+  ---
+  duration_ms: 0.5251
+  type: 'test'
+  ...
+# Subtest: a sub-resolution prepared-component draw is refused instead of silently skipped
+ok 291 - a sub-resolution prepared-component draw is refused instead of silently skipped
+  ---
+  duration_ms: 0.3195
+  type: 'test'
+  ...
+# Subtest: metric recipe input stores the same batch and ingredient quantities
+ok 292 - metric recipe input stores the same batch and ingredient quantities
+  ---
+  duration_ms: 2.1759
+  type: 'test'
+  ...
+# Subtest: a display-unit change preserves exact quantities through repeated edits
+ok 293 - a display-unit change preserves exact quantities through repeated edits
+  ---
+  duration_ms: 1.308
+  type: 'test'
+  ...
+# Subtest: server input refuses a selected unit of the wrong measurement type
+ok 294 - server input refuses a selected unit of the wrong measurement type
+  ---
+  duration_ms: 0.4783
+  type: 'test'
+  ...
+# Subtest: metric input rejects finer-than-storage quantities and unsafe integers
+ok 295 - metric input rejects finer-than-storage quantities and unsafe integers
+  ---
+  duration_ms: 0.5592
+  type: 'test'
+  ...
+# Subtest: CSV quotes commas, quotes and line breaks and includes a UTF-8 marker for Excel
+ok 296 - CSV quotes commas, quotes and line breaks and includes a UTF-8 marker for Excel
+  ---
+  duration_ms: 3.1317
+  type: 'test'
+  ...
+# Subtest: spreadsheet formulas in saved names and notes remain literal text, including leading control characters
+ok 297 - spreadsheet formulas in saved names and notes remain literal text, including leading control characters
+  ---
+  duration_ms: 0.6383
+  type: 'test'
+  ...
+# Subtest: internally formatted decimal cells stay exact and reject formula-shaped numeric input
+ok 298 - internally formatted decimal cells stay exact and reject formula-shaped numeric input
+  ---
+  duration_ms: 1.0959
+  type: 'test'
+  ...
+# Subtest: daily export includes all report panels with exact quantities, saved costs, filter scope and India timestamps
+ok 299 - daily export includes all report panels with exact quantities, saved costs, filter scope and India timestamps
+  ---
+  duration_ms: 41.4322
+  type: 'test'
+  ...
+# Subtest: unknown material costs remain unknown while a genuinely zero cost exports zero
+ok 300 - unknown material costs remain unknown while a genuinely zero cost exports zero
+  ---
+  duration_ms: 2.5624
+  type: 'test'
+  ...
+# Subtest: Hindi and Marathi exports use their interface labels while preserving recipe and staff names
+ok 301 - Hindi and Marathi exports use their interface labels while preserving recipe and staff names
+  ---
+  duration_ms: 13.139
+  type: 'test'
+  ...
+# Subtest: CSV correction history identifies reversed runs and retains the reason and actor as safe text
+ok 302 - CSV correction history identifies reversed runs and retains the reason and actor as safe text
+  ---
+  duration_ms: 2.5903
+  type: 'test'
+  ...
+# Subtest: restore refuses the live database even through a different role or port
+ok 303 - restore refuses the live database even through a different role or port
+  ---
+  duration_ms: 2.1118
+  type: 'test'
+  ...
+# Subtest: Supabase direct and pooler aliases cannot bypass the restore guard
+ok 304 - Supabase direct and pooler aliases cannot bypass the restore guard
+  ---
+  duration_ms: 1.2045
+  type: 'test'
+  ...
+# Subtest: inclusive-tax allocation preserves every paise and deterministic largest remainders
+ok 305 - inclusive-tax allocation preserves every paise and deterministic largest remainders
+  ---
+  duration_ms: 3.0514
+  type: 'test'
+  ...
+# Subtest: sales count completed snapshots, keep unknowns, rank volume separately, and report refunds separately
+ok 306 - sales count completed snapshots, keep unknowns, rank volume separately, and report refunds separately
+  ---
+  duration_ms: 1.4677
+  type: 'test'
+  ...
+# Subtest: sales CSV exports exact signed values, formula-safe saved names, and localized unknowns
+ok 307 - sales CSV exports exact signed values, formula-safe saved names, and localized unknowns
+  ---
+  duration_ms: 3.0957
+  type: 'test'
+  ...
+# Subtest: the scan reaches a real tree
+ok 308 - the scan reaches a real tree
+  ---
+  duration_ms: 1.6172
+  type: 'test'
+  ...
+# Subtest: no source file contains a NUL byte
+ok 309 - no source file contains a NUL byte
+  ---
+  duration_ms: 1.8952
+  type: 'test'
+  ...
+# Subtest: no source file starts with a UTF-8 BOM
+ok 310 - no source file starts with a UTF-8 BOM
+  ---
+  duration_ms: 0.4964
+  type: 'test'
+  ...
+# Subtest: no source file contains a zero-width or non-breaking character
+ok 311 - no source file contains a zero-width or non-breaking character
+  ---
+  duration_ms: 7.9227
+  type: 'test'
+  ...
+# Subtest: source files use LF, not CRLF
+ok 312 - source files use LF, not CRLF
+  ---
+  duration_ms: 2.5447
+  type: 'test'
+  ...
+# Subtest: the guards actually detect what they claim to
+ok 313 - the guards actually detect what they claim to
+  ---
+  duration_ms: 0.7108
+  type: 'test'
+  ...
+# Subtest: replaying 50000 movements stays under 150ms
+ok 314 - replaying 50000 movements stays under 150ms
+  ---
+  duration_ms: 52.0167
+  type: 'test'
+  ...
+# Subtest: replay cost grows linearly, not quadratically
+ok 315 - replay cost grows linearly, not quadratically
+  ---
+  duration_ms: 110.8747
+  type: 'test'
+  ...
+# Subtest: T1 - first purchase into empty stock uses the first-purchase rule
+ok 316 - T1 - first purchase into empty stock uses the first-purchase rule
+  ---
+  duration_ms: 4.5831
+  type: 'test'
+  ...
+# Subtest: unknown opening stock is not blended into a purchase as free inventory
+ok 317 - unknown opening stock is not blended into a purchase as free inventory
+  ---
+  duration_ms: 0.4219
+  type: 'test'
+  ...
+# Subtest: a recorded free purchase is known zero and incremental unknown valuation matches rebuild
+ok 318 - a recorded free purchase is known zero and incremental unknown valuation matches rebuild
+  ---
+  duration_ms: 1.2702
+  type: 'test'
+  ...
+# Subtest: T2 - second purchase, exact quotient
+ok 319 - T2 - second purchase, exact quotient
+  ---
+  duration_ms: 0.3254
+  type: 'test'
+  ...
+# Subtest: T3 - non-terminating quotient rounds half-up once, at the end
+ok 320 - T3 - non-terminating quotient rounds half-up once, at the end
+  ---
+  duration_ms: 0.3172
+  type: 'test'
+  ...
+# Subtest: T4 - an exact .5 tie rounds up, not to even
+ok 321 - T4 - an exact .5 tie rounds up, not to even
+  ---
+  duration_ms: 0.3563
+  type: 'test'
+  ...
+# Subtest: T5 - cheap ingredient precision canary
+ok 322 - T5 - cheap ingredient precision canary
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+# Subtest: T6 - purchase at exactly zero stock ignores the stale average
+ok 323 - T6 - purchase at exactly zero stock ignores the stale average
+  ---
+  duration_ms: 0.2673
+  type: 'test'
+  ...
+# Subtest: T7 - purchase at negative stock must not weight in the deficit
+ok 324 - T7 - purchase at negative stock must not weight in the deficit
+  ---
+  duration_ms: 0.3183
+  type: 'test'
+  ...
+# Subtest: T8 - wastage between purchases does not move the average
+ok 325 - T8 - wastage between purchases does not move the average
+  ---
+  duration_ms: 0.4644
+  type: 'test'
+  ...
+# Subtest: T9 - adjustment does not move the average
+ok 326 - T9 - adjustment does not move the average
+  ---
+  duration_ms: 0.319
+  type: 'test'
+  ...
+# Subtest: T10 - consumption and its reversal both leave the average alone
+ok 327 - T10 - consumption and its reversal both leave the average alone
+  ---
+  duration_ms: 0.2194
+  type: 'test'
+  ...
+# Subtest: T11 - ledger replay equals the incrementally maintained state
+ok 328 - T11 - ledger replay equals the incrementally maintained state
+  ---
+  duration_ms: 0.2739
+  type: 'test'
+  ...
+# Subtest: purchases must carry a cost, other movement types must not
+ok 329 - purchases must carry a cost, other movement types must not
+  ---
+  duration_ms: 1.1034
+  type: 'test'
+  ...
+# Subtest: T13 - first batch into an empty store takes its own cost outright
+ok 330 - T13 - first batch into an empty store takes its own cost outright
+  ---
+  duration_ms: 0.287
+  type: 'test'
+  ...
+# Subtest: T14 - a second batch blends into the average like a delivery would
+ok 331 - T14 - a second batch blends into the average like a delivery would
+  ---
+  duration_ms: 0.3084
+  type: 'test'
+  ...
+# Subtest: T15 - a short batch makes dearer dough, because cost divides by ACTUAL yield
+ok 332 - T15 - a short batch makes dearer dough, because cost divides by ACTUAL yield
+  ---
+  duration_ms: 0.2853
+  type: 'test'
+  ...
+# Subtest: T16 - a batch into an oversold store does not weight in the deficit
+ok 333 - T16 - a batch into an oversold store does not weight in the deficit
+  ---
+  duration_ms: 0.2482
+  type: 'test'
+  ...
+# Subtest: T17 - drawing dough down for rolls leaves its average alone
+ok 334 - T17 - drawing dough down for rolls leaves its average alone
+  ---
+  duration_ms: 0.2037
+  type: 'test'
+  ...
+# Subtest: T18 - a batch and a delivery of the same size and price fold identically
+ok 335 - T18 - a batch and a delivery of the same size and price fold identically
+  ---
+  duration_ms: 0.2009
+  type: 'test'
+  ...
+# Subtest: a batch must carry a cost and a positive quantity, like a delivery
+ok 336 - a batch must carry a cost and a positive quantity, like a delivery
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: failures older than the window stop counting
+ok 337 - failures older than the window stop counting
+  ---
+  duration_ms: 3.2737
+  type: 'test'
+  ...
+# Subtest: the wait runs from the oldest failure still in the window
+ok 338 - the wait runs from the oldest failure still in the window
+  ---
+  duration_ms: 0.6381
+  type: 'test'
+  ...
+# Subtest: an account is blocked after its allowance, and the message is a wait, not a refusal
+ok 339 - an account is blocked after its allowance, and the message is a wait, not a refusal
+  ---
+  duration_ms: 0.9707
+  type: 'test'
+  ...
+# Subtest: the account counter is per address, not global
+ok 340 - the account counter is per address, not global
+  ---
+  duration_ms: 0.4805
+  type: 'test'
+  ...
+# Subtest: email case and padding do not open a second bucket
+ok 341 - email case and padding do not open a second bucket
+  ---
+  duration_ms: 0.6736
+  type: 'test'
+  ...
+# Subtest: one source cannot work through a list of accounts
+ok 342 - one source cannot work through a list of accounts
+  ---
+  duration_ms: 2.9476
+  type: 'test'
+  ...
+# Subtest: signing in successfully clears the account, but not the source
+ok 343 - signing in successfully clears the account, but not the source
+  ---
+  duration_ms: 2.1399
+  type: 'test'
+  ...
+# Subtest: a blocked attempt does not extend its own block
+ok 344 - a blocked attempt does not extend its own block
+  ---
+  duration_ms: 0.5241
+  type: 'test'
+  ...
+# Subtest: expired keys are swept rather than accumulating forever
+ok 345 - expired keys are swept rather than accumulating forever
+  ---
+  duration_ms: 382.9256
+  type: 'test'
+  ...
+# Subtest: the sweep never forgets a block that is still live
+ok 346 - the sweep never forgets a block that is still live
+  ---
+  duration_ms: 264.0862
+  type: 'test'
+  ...
+# Subtest: the day starts at 18:30 UTC the previous evening
+ok 347 - the day starts at 18:30 UTC the previous evening
+  ---
+  duration_ms: 3.9658
+  type: 'test'
+  ...
+# Subtest: an evening in Kolkata still belongs to that Kolkata day
+ok 348 - an evening in Kolkata still belongs to that Kolkata day
+  ---
+  duration_ms: 0.5422
+  type: 'test'
+  ...
+# Subtest: the boundary is midnight in Kolkata, whatever the date
+ok 349 - the boundary is midnight in Kolkata, whatever the date
+  ---
+  duration_ms: 50.2049
+  type: 'test'
+  ...
+# Subtest: the offset is the fixed one India actually keeps
+ok 350 - the offset is the fixed one India actually keeps
+  ---
+  duration_ms: 0.3537
+  type: 'test'
+  ...
+# Subtest: a typed day becomes the Kolkata midnight before it, in UTC
+ok 351 - a typed day becomes the Kolkata midnight before it, in UTC
+  ---
+  duration_ms: 0.533
+  type: 'test'
+  ...
+# Subtest: the upper bound is the next day, not the last millisecond of this one
+ok 352 - the upper bound is the next day, not the last millisecond of this one
+  ---
+  duration_ms: 0.3889
+  type: 'test'
+  ...
+# Subtest: an unparseable or absent date drops the filter instead of guessing
+ok 353 - an unparseable or absent date drops the filter instead of guessing
+  ---
+  duration_ms: 0.3347
+  type: 'test'
+  ...
+# Subtest: today is the Kolkata calendar date, which turns over at 18:30 UTC
+ok 354 - today is the Kolkata calendar date, which turns over at 18:30 UTC
+  ---
+  duration_ms: 0.2512
+  type: 'test'
+  ...
+# Subtest: a date that does not exist is refused, not rolled into the next month
+ok 355 - a date that does not exist is refused, not rolled into the next month
+  ---
+  duration_ms: 0.4159
+  type: 'test'
+  ...
+# Subtest: base unit label is derived from unit type
+ok 356 - base unit label is derived from unit type
+  ---
+  duration_ms: 1.9403
+  type: 'test'
+  ...
+# Subtest: half-up rounding, including exact ties
+ok 357 - half-up rounding, including exact ties
+  ---
+  duration_ms: 0.3989
+  type: 'test'
+  ...
+# Subtest: rounding refuses negative values outright
+ok 358 - rounding refuses negative values outright
+  ---
+  duration_ms: 0.9445
+  type: 'test'
+  ...
+# Subtest: decimals parse exactly, at any scale
+ok 359 - decimals parse exactly, at any scale
+  ---
+  duration_ms: 0.7186
+  type: 'test'
+  ...
+# Subtest: an entry finer than the scale is rejected, never rounded away
+ok 360 - an entry finer than the scale is rejected, never rounded away
+  ---
+  duration_ms: 0.49
+  type: 'test'
+  ...
+# Subtest: purchase units convert to milli-base
+ok 361 - purchase units convert to milli-base
+  ---
+  duration_ms: 6.1891
+  type: 'test'
+  ...
+# Subtest: rupees convert to paise
+ok 362 - rupees convert to paise
+  ---
+  duration_ms: 0.4056
+  type: 'test'
+  ...
+# Subtest: unit cost derivation rejects impossible inputs
+ok 363 - unit cost derivation rejects impossible inputs
+  ---
+  duration_ms: 0.4825
+  type: 'test'
+  ...
+# Subtest: formatINR groups in the Indian convention
+ok 364 - formatINR groups in the Indian convention
+  ---
+  duration_ms: 0.5693
+  type: 'test'
+  ...
+# Subtest: formatQty trims trailing zeros and keeps the base unit
+ok 365 - formatQty trims trailing zeros and keeps the base unit
+  ---
+  duration_ms: 0.5856
+  type: 'test'
+  ...
+# Subtest: stored cost converts to what a purchase unit costs
+ok 366 - stored cost converts to what a purchase unit costs
+  ---
+  duration_ms: 0.4448
+  type: 'test'
+  ...
+# Subtest: a stored quantity survives a round trip through an edit form unchanged
+ok 367 - a stored quantity survives a round trip through an edit form unchanged
+  ---
+  duration_ms: 0.6642
+  type: 'test'
+  ...
+# Subtest: every stored scale has an exact inverse, for putting a value back in a box
+ok 368 - every stored scale has an exact inverse, for putting a value back in a box
+  ---
+  duration_ms: 0.454
+  type: 'test'
+  ...
+# Subtest: low stock triggers at the threshold, not below it
+ok 369 - low stock triggers at the threshold, not below it
+  ---
+  duration_ms: 0.3052
+  type: 'test'
+  ...
+# Subtest: a pack size with an odd factor is the one shape that cannot round-trip
+ok 370 - a pack size with an odd factor is the one shape that cannot round-trip
+  ---
+  duration_ms: 0.3507
+  type: 'test'
+  ...
+1..370
+# tests 370
+# suites 0
+# pass 370
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5650.8754

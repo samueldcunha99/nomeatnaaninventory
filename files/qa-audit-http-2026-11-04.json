@@ -1,0 +1,20 @@
+{
+  "target": "Disposable localhost qa_ui database",
+  "findings": [
+    {
+      "name": "Unknown rate displayed as zero",
+      "status": "reproduced",
+      "evidence": "Rendered ingredient row says INR 0.00 for never-purchased spice."
+    },
+    {
+      "name": "Explicit zero overhead is lost on unchanged form save",
+      "status": "reproduced",
+      "evidence": "Stored zero rates render as empty boxes; submitting those unchanged converts both values to NULL."
+    },
+    {
+      "name": "Receipt form retry records the same delivery twice",
+      "status": "reproduced",
+      "evidence": "Two submissions of the same rendered form/payload create two purchase movements; no receipt idempotency token exists."
+    }
+  ]
+}

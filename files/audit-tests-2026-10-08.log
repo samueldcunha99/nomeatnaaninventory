@@ -1,0 +1,265 @@
+
+> test
+> node --env-file-if-exists=.env --test "src/**/*.test.ts"
+
+SKIPPING database auth tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ login issues a session, and the raw token is never stored (53.7946ms) # no database
+﹣ a tampered token resolves to nobody (0.3457ms) # no database
+﹣ an expired session is rejected and deleted (0.26ms) # no database
+﹣ the expired-session sweep removes only expired rows (0.3475ms) # no database
+﹣ logout destroys the session server-side (0.3055ms) # no database
+﹣ a counter user is blocked from user management at the database layer (0.3599ms) # no database
+﹣ a user cannot deactivate themselves or change their own role (0.2018ms) # no database
+﹣ a manager cannot promote anyone to owner (0.2972ms) # no database
+﹣ a manager cannot deactivate or demote an owner (0.3653ms) # no database
+﹣ a deactivated account can be put back, rather than duplicated (0.3539ms) # no database
+﹣ deactivating a user kills their live sessions immediately (0.1845ms) # no database
+﹣ a deactivated user cannot log back in (0.1895ms) # no database
+✔ the driver error is found through the wrapper, not on the surface (1.9515ms)
+✔ a bare error, or none, resolves to null rather than throwing (0.3654ms)
+✔ a cause chain cannot loop forever (0.2672ms)
+✔ matching requires the constraint name, not just the code (0.4153ms)
+✔ check violations are matched separately (0.282ms)
+✔ translating swaps known violations and passes everything else through (2.0067ms)
+SKIPPING database history tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ history is newest first, in seq order, with a running balance (62.3805ms) # no database
+﹣ a date filter narrows the rows but must NOT restart the balance (0.5154ms) # no database
+﹣ the balance is withheld when no single ingredient is chosen (0.3169ms) # no database
+﹣ multi-line receipts share a reference_id so they can be grouped (0.372ms) # no database
+﹣ lines within a single receipt group display in entry order (ascending seq) (0.4581ms) # no database
+﹣ history pages rather than fetching an unbounded ledger (0.3744ms) # no database
+﹣ low stock is sorted by severity, not by raw shortfall (0.4228ms) # no database
+﹣ an ingredient with no threshold set only appears once actually oversold (0.439ms) # no database
+﹣ kitchen staff cannot read history or low stock (0.4495ms) # no database
+﹣ history and low stock do not leak across tenants (0.4014ms) # no database
+﹣ every numeric field crossing the driver boundary is a number, not a string (0.498ms) # no database
+﹣ deliveries counts receipts, not the lines on them (0.3996ms) # no database
+✔ lines of one receipt read in entry order, newest groups still first (2.4569ms)
+✔ rows without a reference id are left exactly where they are (0.3309ms)
+✔ two adjacent receipts are ordered independently, not merged (0.2597ms)
+✔ reordering never adds, drops or duplicates a row (0.3384ms)
+✔ a receipt straddling a page boundary loses no rows and repeats none (0.4174ms)
+SKIPPING database ingredient tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ create writes the ingredient and an audit entry (123.8253ms) # no database
+﹣ update writes before and after to the audit log (0.604ms) # no database
+﹣ deactivating hides an ingredient from the default list but keeps it fetchable (0.5353ms) # no database
+﹣ a duplicate name is refused with something an operator can act on (0.4184ms) # no database
+﹣ search and the low-stock indicator read off real stock (0.455ms) # no database
+﹣ an ingredient with no movements yet lists at zero rather than vanishing (0.3861ms) # no database
+﹣ counter may view but not mutate; kitchen may not even view (0.3102ms) # no database
+﹣ one tenant cannot see or edit another tenant's ingredients (0.3301ms) # no database
+﹣ an untouched ingredient may still have its unit type corrected (0.3387ms) # no database
+﹣ changing the unit type under real stock is refused, and says what uses it (0.3129ms) # no database
+﹣ everything else about an ingredient stays editable once it has stock (0.222ms) # no database
+SKIPPING database movement tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ a multi-line receipt lands as one reference group and costs out correctly (113.9224ms) # no database
+﹣ a receipt with one bad line writes nothing at all (0.5589ms) # no database
+﹣ a second purchase moves the weighted average, per T2 (0.3612ms) # no database
+﹣ an adjustment changes quantity and leaves the average alone (0.3321ms) # no database
+﹣ wastage is its own movement type carrying its cause (0.3814ms) # no database
+﹣ the taxonomy is enforced: no adjustment reason on wastage, and vice versa (0.378ms) # no database
+﹣ a note is required when the reason is other (0.2809ms) # no database
+﹣ every movement operation writes an audit entry (0.3442ms) # no database
+﹣ the cache still matches a full ledger rebuild after mixed activity (0.3722ms) # no database
+﹣ kitchen staff cannot record stock movements (0.308ms) # no database
+﹣ the ledger refuses to be rewritten, even by the application role (0.3081ms) # no database
+SKIPPING database production tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ a batch arrives costed and folds into the store exactly as a delivery would (69.5741ms) # no database
+﹣ a batch with no cost is refused by the database, not just the fold (1.0175ms) # no database
+﹣ a batch cannot arrive in a negative quantity (0.3985ms) # no database
+﹣ consumption still may not carry a cost under the renamed check (0.3759ms) # no database
+﹣ an ingredient whose only inflow was a batch HAS a cost basis (0.3599ms) # no database
+﹣ a recipe may hold its output in its own ingredient but never another tenant's (0.3169ms) # no database
+﹣ two live recipes cannot pour into one stock row (0.265ms) # no database
+﹣ a made-to-order recipe holds nothing, and any number of them may exist (0.3009ms) # no database
+﹣ a burnt batch is recorded at zero; nonsense is refused by name (0.5321ms) # no database
+﹣ a run cannot name another tenant's recipe (0.2933ms) # no database
+﹣ the day a batch was made comes back as that day, whatever the server clock says (0.2453ms) # no database
+﹣ a run refuses to be rewritten, and the maintenance hatch still lets a tenant go (0.2871ms) # no database
+﹣ stocking a recipe gives it a shelf in kilograms, once, with an audit entry (0.2586ms) # no database
+﹣ a recipe whose name an ingredient already has gets a clear refusal, and no link (0.3003ms) # no database
+﹣ M1 at the database: a dough batch draws its inputs and shelves 4.1 kg at 9492 (0.4805ms) # no database
+﹣ M3 at the database: rolls draw 2.16 kg of dough off the shelf, and no flour (0.2823ms) # no database
+﹣ a refused run writes nothing at all (0.2263ms) # no database
+﹣ M5 at the database: an unpriced input to a made-to-order batch records at no known cost (0.3998ms) # no database
+﹣ M6 at the database: a stocked batch with an unpriced input is refused, and writes nothing (0.1759ms) # no database
+﹣ M4 at the database: a burnt batch draws its inputs and shelves nothing (0.2428ms) # no database
+﹣ a batch cannot be logged for tomorrow, or for a day that does not exist (0.1788ms) # no database
+﹣ counter and kitchen may not log a batch, and counter may not stock a recipe (0.1956ms) # no database
+﹣ a stocked recipe cannot change what it yields (0.3114ms) # no database
+﹣ a batch is priced under its locks, so a delivery landing mid-run cannot put it out of ledger order (0.2721ms) # no database
+SKIPPING database recipe tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ the lookup returns the ledger weighted average, as bigint (68.4605ms) # no database
+﹣ an ingredient with no movements at all throws, naming it (0.4085ms) # no database
+﹣ an adjustment-only ingredient throws, even though it HAS a stock row (3.1536ms) # no database
+﹣ a purchase at nil value has a basis, and the basis is zero (0.4714ms) # no database
+﹣ stock counted down to zero keeps its basis (0.3737ms) # no database
+﹣ P3 and P7 cost end to end from real purchase history (0.4758ms) # no database
+﹣ an uncosted ingredient inside a recipe throws, naming it and the recipe path (0.3845ms) # no database
+﹣ P14 the loader excludes soft-deleted lines, and the cost is unchanged by one (0.3545ms) # no database
+﹣ P19b saving a line whose entry unit disagrees with its source is rejected (0.4045ms) # no database
+﹣ P17 saving an edit that closes a cycle is rejected, and nothing is written (0.8284ms) # no database
+﹣ P19a saving past the depth limit is rejected (0.4065ms) # no database
+﹣ kitchen staff can neither read costs nor save recipes (0.2159ms) # no database
+﹣ a line with no quantity is refused, and the message names the line (0.5607ms) # no database
+﹣ wastage outside 0-100% is refused before the database has to catch it (0.2372ms) # no database
+﹣ a recipe name that is already taken is refused in words, not in SQL (0.2192ms) # no database
+﹣ changing what a recipe yields is refused while another recipe draws on it (0.246ms) # no database
+﹣ getRecipeForEdit returns what was stored, exactly (0.191ms) # no database
+﹣ getRecipeForEdit refuses kitchen staff and returns null for a stranger (0.1359ms) # no database
+﹣ the line picker offers other recipes, never the one being edited (0.175ms) # no database
+﹣ a deactivated ingredient stays available to the recipe already using it (0.2047ms) # no database
+﹣ a menu item is created, then edited, and comes back as bigint (0.2177ms) # no database
+﹣ a menu item priced at nothing is legal; the rest is not (0.4976ms) # no database
+﹣ a menu item name that is already taken is refused in words (0.1742ms) # no database
+﹣ two simultaneous saves cannot combine into a cycle (0.29ms) # no database
+﹣ a second butter delivery at a new price recosts the dough (0.1498ms) # no database
+✔ every seed price divides exactly into millipaise per base unit (2.1034ms)
+✔ millipaise actually buys the precision it exists for (0.5995ms)
+✔ seed data satisfies the schema check constraints (0.3715ms)
+✔ ingredient names are unique case-insensitively (0.3526ms)
+SKIPPING database tests: no reachable DATABASE_URL. Run `npm run db:up` first.
+﹣ T11 - the cached stock equals a full rebuild from the ledger (113.3318ms) # no database
+﹣ T12 - a multi-line receipt with one bad line rolls back entirely (0.5479ms) # no database
+﹣ two receipts for one ingredient at the same moment cannot lose a movement (0.3578ms) # no database
+﹣ concurrent receipts across many ingredients still agree with the ledger (0.3636ms) # no database
+﹣ the incremental fold and a full rebuild stay identical over many movements (0.3557ms) # no database
+﹣ recalculating with nothing new to fold changes nothing (0.2966ms) # no database
+✔ session tokens are long and never repeat (4.6394ms)
+✔ a tampered token cannot hash to the stored value (1.2402ms)
+✔ token hash comparison is length-safe (0.5192ms)
+✔ expiry is enforced on the boundary, not after it (1.8475ms)
+✔ a counter user is blocked from user management (1.0433ms)
+✔ a user cannot deactivate themselves or change their own role (0.4479ms)
+✔ only an owner may grant the owner role (0.4654ms)
+✔ P1 single ingredient, no wastage (2.3666ms)
+✔ P2 several ingredients, exact division (0.3601ms)
+✔ P3 non-terminating quotient rounds half-up to 13622 (0.3041ms)
+✔ P4 an exact .5 tie goes half-UP, not half-even (0.3612ms)
+✔ P5 wastage multiplies quantity and is applied exactly once (0.3356ms)
+✔ P6 wastage on some lines only (0.2409ms)
+✔ P7 a parent consumes the ROUNDED sub-recipe rate (0.2846ms)
+✔ P8 wastage on a sub-recipe line, fractional intermediate not rounded early (0.2619ms)
+✔ P9 two levels of nesting, wastage at both (0.3737ms)
+✔ P10 portion cost, margin and percentages (0.594ms)
+✔ P11 a partial portion of a batch (0.2652ms)
+✔ P12 no purchase history throws and names the ingredient; a zero-cost purchase does not (1.0176ms)
+✔ P13 the throw propagates from three levels down, naming the ingredient and the path (0.7009ms)
+✔ P13b every uncosted ingredient is named, not just the first one found (0.729ms)
+✔ P15 a what-if override recosts without writing anything (0.3746ms)
+✔ P16 costing is deterministic, and the catalogue agrees with the individuals (0.3818ms)
+✔ P17 a two-recipe cycle is rejected (0.5947ms)
+✔ P18 a longer cycle is rejected, and names the loop (0.4643ms)
+✔ P19a depth beyond the limit is rejected (0.5348ms)
+✔ P19b a weight-yielding recipe consumed by a line expecting volume is rejected (0.2945ms)
+✔ P20 the breakdown itemises the same arithmetic, and its column adds up (0.7843ms)
+✔ P21 wastage shows as an effective quantity without being rounded into the sum (0.2755ms)
+✔ P22 a rate computed over a missing ingredient is never cached (0.5525ms)
+✔ P23 an hourly rate becomes a batch cost, rounded once (0.1825ms)
+✔ P24 null is not zero: an untimed batch, or no rates, carries no overhead (0.2255ms)
+✔ P25 a timed batch carries its labour into its own rate (0.2938ms)
+✔ P26 a sub-recipe carries its labour upward, in proportion to what is used (0.3893ms)
+✔ P27 the total is what a portion is measured against (0.2343ms)
+✔ a complete production environment passes (1.8508ms)
+✔ every missing variable is named at once, not one per restart (0.4361ms)
+✔ SEED_OWNER_PASSWORD is only required outside development (0.3073ms)
+✔ a non-postgres DATABASE_URL is rejected (0.427ms)
+✔ localhost in a production DATABASE_URL is caught, but only for a deployment (0.4806ms)
+✔ whitespace is not a value (0.2218ms)
+✔ the failure message names what to fix and where to look (1.0002ms)
+✔ indexed keys become rows, in the order the operator sees them (4.2004ms)
+✔ a row index is never used as a length (0.5017ms)
+✔ an index too large to be exact is dropped rather than merged (0.3075ms)
+✔ keys that are not this field are left alone (0.2786ms)
+✔ a blank row is unused; a half-filled one is not (0.3381ms)
+✔ an absent field counts as blank, not as filled (0.2264ms)
+✔ a pack size that has not moved raises nothing (0.2432ms)
+✔ a pack size changed under an open form is refused by name (0.1949ms)
+✔ M1 - one batch of dough: what it drew, what it cost, what went on the shelf (3.6515ms)
+✔ M2 - one and a half batches: a half rounds the MAGNITUDE up, and the sign comes after (0.516ms)
+✔ M3 - rolls draw on the dough in the fridge, not on flour (0.5421ms)
+✔ M4 - a burnt batch puts nothing on the shelf, and still costs what it used (0.3698ms)
+✔ M5 - a made-to-order batch with an unpriced input records, costed at nothing KNOWN (0.5543ms)
+✔ M6 - a stocked batch with unpriced inputs is refused, naming every one (0.9555ms)
+✔ M7 - drawing on a sub-recipe that is not held in stock is refused by name (0.3955ms)
+✔ M8 - logging an unstocked recipe that other recipes draw on is refused (0.3653ms)
+✔ M9 - an issued quantity rounds ONCE, not once per factor (0.2442ms)
+✔ a fractional expected yield rounds half-up, once (0.3595ms)
+✔ a run is refused before it can write anything nonsensical (0.4835ms)
+✔ a line pointing at a deleted sub-recipe is refused by name, not skipped (0.3705ms)
+✔ M4b - a burnt STOCKED batch with an unpriced input still records (0.3199ms)
+✔ M10 - a batch is costed on what the LEDGER says left the store, not the exact fraction (0.2372ms)
+✔ the scan reaches a real tree (0.9949ms)
+✔ no source file contains a NUL byte (1.8129ms)
+✔ no source file starts with a UTF-8 BOM (0.3225ms)
+✔ no source file contains a zero-width or non-breaking character (6.3501ms)
+✔ source files use LF, not CRLF (0.7657ms)
+✔ the guards actually detect what they claim to (0.5272ms)
+✔ replaying 50000 movements stays under 150ms (64.4466ms)
+✔ replay cost grows linearly, not quadratically (80.397ms)
+✔ T1 - first purchase into empty stock uses the first-purchase rule (1.7148ms)
+✔ T2 - second purchase, exact quotient (0.2624ms)
+✔ T3 - non-terminating quotient rounds half-up once, at the end (0.1712ms)
+✔ T4 - an exact .5 tie rounds up, not to even (0.1973ms)
+✔ T5 - cheap ingredient precision canary (0.1938ms)
+✔ T6 - purchase at exactly zero stock ignores the stale average (0.2559ms)
+✔ T7 - purchase at negative stock must not weight in the deficit (0.2262ms)
+✔ T8 - wastage between purchases does not move the average (0.188ms)
+✔ T9 - adjustment does not move the average (0.2122ms)
+✔ T10 - consumption and its reversal both leave the average alone (0.3061ms)
+✔ T11 - ledger replay equals the incrementally maintained state (1.1978ms)
+✔ purchases must carry a cost, other movement types must not (0.49ms)
+✔ T13 - first batch into an empty store takes its own cost outright (0.22ms)
+✔ T14 - a second batch blends into the average like a delivery would (0.1923ms)
+✔ T15 - a short batch makes dearer dough, because cost divides by ACTUAL yield (0.2186ms)
+✔ T16 - a batch into an oversold store does not weight in the deficit (0.1692ms)
+✔ T17 - drawing dough down for rolls leaves its average alone (0.1208ms)
+✔ T18 - a batch and a delivery of the same size and price fold identically (0.1825ms)
+✔ a batch must carry a cost and a positive quantity, like a delivery (0.2577ms)
+✔ failures older than the window stop counting (2.5868ms)
+✔ the wait runs from the oldest failure still in the window (0.4534ms)
+✔ an account is blocked after its allowance, and the message is a wait, not a refusal (0.7598ms)
+✔ the account counter is per address, not global (0.3172ms)
+✔ email case and padding do not open a second bucket (2.0187ms)
+✔ one source cannot work through a list of accounts (0.5129ms)
+✔ signing in successfully clears the account, but not the source (0.3966ms)
+✔ a blocked attempt does not extend its own block (0.258ms)
+✔ expired keys are swept rather than accumulating forever (195.9288ms)
+✔ the sweep never forgets a block that is still live (222.6629ms)
+✔ the day starts at 18:30 UTC the previous evening (4.0148ms)
+✔ an evening in Kolkata still belongs to that Kolkata day (0.4772ms)
+✔ the boundary is midnight in Kolkata, whatever the date (92.6351ms)
+✔ the offset is the fixed one India actually keeps (0.161ms)
+✔ a typed day becomes the Kolkata midnight before it, in UTC (0.2921ms)
+✔ the upper bound is the next day, not the last millisecond of this one (0.2441ms)
+✔ an unparseable or absent date drops the filter instead of guessing (0.2393ms)
+✔ today is the Kolkata calendar date, which turns over at 18:30 UTC (0.1902ms)
+✔ a date that does not exist is refused, not rolled into the next month (0.338ms)
+✔ base unit label is derived from unit type (1.4936ms)
+✔ half-up rounding, including exact ties (0.2385ms)
+✔ rounding refuses negative values outright (0.5446ms)
+✔ decimals parse exactly, at any scale (2.2883ms)
+✔ an entry finer than the scale is rejected, never rounded away (0.5839ms)
+✔ purchase units convert to milli-base (0.4709ms)
+✔ rupees convert to paise (0.2906ms)
+✔ unit cost derivation rejects impossible inputs (0.4321ms)
+✔ formatINR groups in the Indian convention (0.9896ms)
+✔ formatQty trims trailing zeros and keeps the base unit (0.5387ms)
+✔ stored cost converts to what a purchase unit costs (0.3777ms)
+✔ a stored quantity survives a round trip through an edit form unchanged (0.4895ms)
+✔ every stored scale has an exact inverse, for putting a value back in a box (0.2544ms)
+✔ low stock triggers at the threshold, not below it (0.1775ms)
+✔ a pack size with an odd factor is the one shape that cannot round-trip (0.1923ms)
+ℹ tests 241
+ℹ suites 0
+ℹ pass 140
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 101
+ℹ todo 0
+ℹ duration_ms 3648.3782
+npm notice
+npm notice New major version of npm available! 11.13.0 -> 12.2.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.0
+npm notice To update run: npm install -g npm@12.2.0
+npm notice

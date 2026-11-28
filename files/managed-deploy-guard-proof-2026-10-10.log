@@ -1,0 +1,77 @@
+✔ a complete production environment passes (1.1887ms)
+✔ every missing variable is named at once, not one per restart (0.183ms)
+✔ runtime needs no seed password, including outside development (0.1517ms)
+✔ a non-postgres DATABASE_URL is rejected (0.1421ms)
+✔ Render loopback URLs fail at startup; native local production is supported (0.2079ms)
+✔ production migrations require separate credentials, with a development fallback (1.5768ms)
+✔ invalid URLs fail without exposing credentials (0.2548ms)
+✖ both Supabase transaction poolers fail before opening a connection (0.6612ms)
+✔ production Supabase runtime cannot use admin credentials (0.1845ms)
+✔ Supabase TLS verifies certificates even when the URL requests require mode (0.5643ms)
+✔ pool size is bounded and defaults to five (0.2319ms)
+✔ whitespace is not a value (0.0901ms)
+✔ the failure message names what to fix and where to look (0.139ms)
+✖ restore refuses the live database even through a different role or port (1.1587ms)
+✖ Supabase direct and pooler aliases cannot bypass the restore guard (0.2089ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.5059
+
+✖ failing tests:
+
+test at src\lib\env.test.ts:67:1
+✖ both Supabase transaction poolers fail before opening a connection (0.6612ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/samue/OneDrive/Desktop/Nomeatnaan%20full%20stack%20app/src/lib/env.test.ts:69:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Transaction mode is unsupported/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\lib\restore-safety.test.ts:5:1
+✖ restore refuses the live database even through a different role or port (1.1587ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/samue/OneDrive/Desktop/Nomeatnaan%20full%20stack%20app/src/lib/restore-safety.test.ts:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /same database/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at src\lib\restore-safety.test.ts:10:1
+✖ Supabase direct and pooler aliases cannot bypass the restore guard (0.2089ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/samue/OneDrive/Desktop/Nomeatnaan%20full%20stack%20app/src/lib/restore-safety.test.ts:13:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /same database/,
+    operator: 'throws',
+    diff: 'simple'
+  }

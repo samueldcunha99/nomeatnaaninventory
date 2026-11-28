@@ -1,0 +1,78 @@
+{
+  "target": "Isolated localhost qa_ui database",
+  "date": "2026-11-04",
+  "results": [
+    {
+      "name": "Local readiness and anonymous route guards",
+      "result": "pass"
+    },
+    {
+      "name": "Incorrect password is rejected without a session",
+      "result": "pass"
+    },
+    {
+      "name": "Every implemented owner page renders",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid multi-line receipt rolls back every line",
+      "result": "pass"
+    },
+    {
+      "name": "Multi-line purchase converts kg/L, money and stock exactly",
+      "result": "pass"
+    },
+    {
+      "name": "Recipe contribution is costed from recorded purchase prices",
+      "result": "pass"
+    },
+    {
+      "name": "Backdated fractional batch records measured output and usage",
+      "result": "pass"
+    },
+    {
+      "name": "Prepared batch accepts kg output and values actual yield",
+      "result": "pass"
+    },
+    {
+      "name": "Parent production consumes prepared stock without a second flour deduction",
+      "result": "pass"
+    },
+    {
+      "name": "Wastage removes exactly the entered purchase-unit amount",
+      "result": "pass"
+    },
+    {
+      "name": "Today report keeps purchases, prepared usage and wastage separate",
+      "result": "pass"
+    },
+    {
+      "name": "Previous-day recipe filter reports saved late-entered batch",
+      "result": "pass"
+    },
+    {
+      "name": "Manager can view production and reports",
+      "result": "pass"
+    },
+    {
+      "name": "Counter and kitchen cannot read costs or submit production directly",
+      "result": "pass"
+    },
+    {
+      "name": "Owner login issues a protected session cookie",
+      "result": "pass"
+    },
+    {
+      "name": "Retry of the same production form never consumes stock twice",
+      "result": "pass"
+    },
+    {
+      "name": "Future date, changed recipe and mismatched yield unit refuse writes",
+      "result": "pass"
+    },
+    {
+      "name": "Sign-out revokes the owner session on the server",
+      "result": "pass"
+    }
+  ]
+}

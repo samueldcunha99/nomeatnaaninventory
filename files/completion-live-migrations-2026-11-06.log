@@ -1,0 +1,40 @@
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P06',
+  message: 'schema "drizzle" already exists, skipping',
+  file: 'schemacmds.c',
+  line: '132',
+  routine: 'CreateSchemaCommand'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '42P07',
+  message: 'relation "__drizzle_migrations" already exists, skipping',
+  file: 'parse_utilcmd.c',
+  line: '207',
+  routine: 'transformCreateStmt'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'constraint "tenants_sales_tax_config" of relation "tenants" does not exist, skipping',
+  file: 'tablecmds.c',
+  line: '12670',
+  routine: 'ATExecDropConstraint'
+}
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'role "postgres" has already been granted membership in role "cafe_app" by role "postgres"',
+  where: 'SQL statement "grant cafe_app to postgres"\n' +
+    'PL/pgSQL function inline_code_block line 7 at EXECUTE',
+  file: 'user.c',
+  line: '1888',
+  routine: 'AddRoleMems'
+}
+cafe_app refreshed with data access to application tables only
+migrations applied
